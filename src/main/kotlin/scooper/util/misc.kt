@@ -8,11 +8,16 @@ import androidx.compose.ui.text.withStyle
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import org.slf4j.LoggerFactory
 import java.awt.Desktop
+import java.awt.HeadlessException
 import java.io.File
+import java.io.IOException
 import java.net.URI
 import java.nio.file.Files
 import java.util.Locale
+
+private val miscLogger = LoggerFactory.getLogger("scooper.util.misc")
 
 /** Locale-aware file size; see [formatFileSize] for thresholds and units. */
 fun Double.readableSize(locale: Locale = currentLocale()): String = formatFileSize(this, locale)
@@ -46,7 +51,10 @@ fun removeAnsiColor(text: String): String {
     return text.replace(ansiEscapeRegex, "")
 }
 
-fun parseAnsiColors(text: String): AnnotatedString {
+fun parseAnsiColors(
+    text: String,
+    segmentTransform: (AnnotatedString.Builder.(String) -> Unit)? = null,
+): AnnotatedString {
     val regex = "\u001B\\[([0-9;]*)m".toRegex()
     var lastIndex = 0
     var currentColor = Color.Unspecified
@@ -56,7 +64,8 @@ fun parseAnsiColors(text: String): AnnotatedString {
             val index = matchResult.range.first
             // Append the text from the previous match to this match
             withStyle(SpanStyle(color = currentColor)) {
-                append(text.substring(lastIndex, index))
+                val segment = text.substring(lastIndex, index)
+                if (segmentTransform != null) segmentTransform(segment) else append(segment)
             }
 
             // Parse the ANSI color code and update the current color
@@ -68,10 +77,14 @@ fun parseAnsiColors(text: String): AnnotatedString {
         }
         // Append all text after the last ANSI sequence
         withStyle(SpanStyle(color = currentColor)) {
-            append(text.substring(lastIndex))
+            val segment = text.substring(lastIndex)
+            if (segmentTransform != null) segmentTransform(segment) else append(segment)
         }
     }
 }
+
+fun parseAnsiColorsLinkified(raw: String): AnnotatedString =
+    parseAnsiColors(raw) { appendLinkified(it) }
 
 
 fun ansiColorToComposeColor(ansiCode: String): Color {
@@ -90,10 +103,21 @@ fun ansiColorToComposeColor(ansiCode: String): Color {
     }
 }
 
-fun safeBrowse(url: String?) {
-    if (url.isNullOrBlank()) return
-    val uri = URI.create(url)
-    if (uri.scheme in listOf("http", "https")) {
+fun safeBrowse(url: String?): Boolean {
+    if (url.isNullOrBlank()) return false
+    try {
+        val uri = URI.create(url)
+        if (uri.scheme !in listOf("http", "https")) return false
         Desktop.getDesktop().browse(uri)
+        return true
+    } catch (e: IllegalArgumentException) {
+        miscLogger.warn("Invalid URL: $url", e)
+    } catch (e: HeadlessException) {
+        miscLogger.warn("No desktop available for URL: $url", e)
+    } catch (e: UnsupportedOperationException) {
+        miscLogger.warn("Browsing is unsupported for URL: $url", e)
+    } catch (e: IOException) {
+        miscLogger.warn("Failed to open URL: $url", e)
     }
+    return false
 }

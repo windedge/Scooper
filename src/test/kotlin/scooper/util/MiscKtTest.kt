@@ -1,5 +1,6 @@
 package scooper.util
 
+import androidx.compose.ui.text.LinkAnnotation
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -50,6 +51,26 @@ class MiscKtTest {
         // Without following links, only realDir contents are counted
         assertTrue(rootDir.dirSize() >= 10_000L)
         assertTrue(rootDir.dirSize() < 20_000L)
+    }
+
+    @Test
+    fun `parseAnsiColorsLinkified keeps link spans inside color segments`() {
+        val text = "\u001B[31mhttps://a.com\u001B[0m https://b.com"
+        val annotated = parseAnsiColorsLinkified(text)
+        val annotations = annotated.getLinkAnnotations(0, annotated.length)
+        assertEquals(2, annotations.size)
+        assertEquals(
+            listOf("https://a.com", "https://b.com"),
+            annotations.map { (it.item as LinkAnnotation.Url).url },
+        )
+        assertEquals("https://a.com", annotated.text.substring(annotations[0].start, annotations[0].end))
+        assertEquals("https://b.com", annotated.text.substring(annotations[1].start, annotations[1].end))
+    }
+
+    @Test
+    fun `parseAnsiColors without transform keeps the original text`() {
+        val text = "\u001B[31mred\u001B[0m plain"
+        assertEquals("red plain", parseAnsiColors(text).text)
     }
 
     @Test
