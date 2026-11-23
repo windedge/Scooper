@@ -105,6 +105,34 @@ class MarkdownParserTest {
     }
 
     // ---------------------------------------------------------------
+    // Links
+    // ---------------------------------------------------------------
+
+    @Test
+    fun `markdown link produces a link inline with text and url`() {
+        assertEquals(
+            listOf(MarkdownInline.Link(text = "GitHub", url = "https://github.com/x")),
+            parseMarkdownInlines("[GitHub](https://github.com/x)"),
+        )
+    }
+
+    @Test
+    fun `link keeps nested inline code in its label`() {
+        assertEquals(
+            listOf(MarkdownInline.Link(text = "use `scoop`", url = "https://scoop.sh")),
+            parseMarkdownInlines("[use `scoop`](https://scoop.sh)"),
+        )
+    }
+
+    @Test
+    fun `non http scheme is still parsed as a link inline`() {
+        assertEquals(
+            listOf(MarkdownInline.Link(text = "docs", url = "javascript:alert(1)")),
+            parseMarkdownInlines("[docs](javascript:alert(1))"),
+        )
+    }
+
+    // ---------------------------------------------------------------
     // Fenced code blocks
     // ---------------------------------------------------------------
 

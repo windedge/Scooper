@@ -2,7 +2,10 @@ package scooper.ui.components
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -13,6 +16,11 @@ import org.commonmark.ext.gfm.strikethrough.Strikethrough
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension
 import org.commonmark.node.*
 import org.commonmark.parser.Parser
+import scooper.util.appendLinkified
+import scooper.util.safeBrowse
+
+private fun isHttpUrl(url: String): Boolean =
+    url.startsWith("http://", ignoreCase = true) || url.startsWith("https://", ignoreCase = true)
 
 private val parser: Parser by lazy {
     Parser.builder()
@@ -97,13 +105,26 @@ private fun AnnotatedString.Builder.renderNode(node: Node, style: MarkdownStyle)
             pop()
             append("\n\n")
         }
-        is Text -> append(node.literal)
+        is Text -> appendLinkified(node.literal)
         is SoftLineBreak -> append(' ')
         is HardLineBreak -> append('\n')
         is Link -> {
-            pushStyle(SpanStyle(color = style.linkColor, textDecoration = TextDecoration.Underline))
-            renderChildren(node, style)
-            pop()
+            val linkStyle = SpanStyle(color = style.linkColor, textDecoration = TextDecoration.Underline)
+            if (isHttpUrl(node.destination)) {
+                pushLink(
+                    LinkAnnotation.Url(
+                        url = node.destination,
+                        styles = TextLinkStyles(style = linkStyle),
+                        linkInteractionListener = LinkInteractionListener { safeBrowse(node.destination) },
+                    ),
+                )
+                renderChildren(node, style)
+                pop()
+            } else {
+                pushStyle(linkStyle)
+                renderChildren(node, style)
+                pop()
+            }
         }
         is BulletList -> {
             renderListItems(node, style, isOrdered = false)

@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import scooper.util.cursorHand
 import scooper.util.cursorLink
-import scooper.util.parseAnsiColors
+import scooper.util.parseAnsiColorsLinkified
 import scooper.util.tr
 import scooper.viewmodels.AppsViewModel
 import scooper.ui.theme.*
@@ -79,7 +79,7 @@ fun OutputScreen(onBack: () -> Unit = {}) {
             val padding = 10.dp
             val showScrollButtons by remember { derivedStateOf { scrollState.maxValue > 0 } }
 
-            val annotatedString = parseAnsiColors(output)
+            val annotatedString = remember(output) { parseAnsiColorsLinkified(output) }
             SelectableContainer {
                 Text(
                     text = annotatedString,

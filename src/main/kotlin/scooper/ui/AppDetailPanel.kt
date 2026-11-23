@@ -26,8 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -50,6 +52,7 @@ import scooper.util.formatDate
 import scooper.util.tr
 import scooper.util.trc
 import scooper.util.cursorHand
+import scooper.util.linkify
 import scooper.util.onHover
 import scooper.util.safeBrowse
 import java.awt.Desktop
@@ -487,8 +490,10 @@ private fun ManifestContent(
                 .padding(12.dp),
         ) {
             SelectableContainer {
+                val monoLinkStyle = SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline)
+                val annotated = remember(content) { linkify(content, monoLinkStyle) }
                 Text(
-                    content,
+                    annotated,
                     style = typography.body2.copy(
                         color = colors.onSurface,
                         fontFamily = FontFamily.Monospace,

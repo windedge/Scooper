@@ -50,13 +50,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import scooper.ui.components.SelectableContainer
 import scooper.util.cursorHand
+import scooper.util.linkify
 import scooper.util.onHover
 import scooper.util.tr
 import scooper.viewmodels.DiffLineType
@@ -377,8 +380,10 @@ internal fun ManifestPreviewCard(
                             }
                         }
                     } else {
+                        val monoLinkStyle = SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline)
+                        val annotated = remember(manifestJson) { linkify(manifestJson, monoLinkStyle) }
                         Text(
-                            manifestJson,
+                            annotated,
                             style = typography.body2.copy(
                                 color = colors.onSurface,
                                 fontFamily = FontFamily.Monospace,

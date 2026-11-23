@@ -19,17 +19,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
 import scooper.ui.theme.borderDefault
 import scooper.ui.theme.textMuted
 import scooper.ui.theme.textTitle
+import scooper.util.appendLinkified
+import scooper.util.safeBrowse
+
+private fun isHttpUrl(url: String): Boolean =
+    url.startsWith("http://", ignoreCase = true) || url.startsWith("https://", ignoreCase = true)
 
 /**
  * Self-built lightweight Markdown subset renderer (architecture proposal 5.5).
@@ -68,9 +78,21 @@ internal sealed class MarkdownInline {
     data class Text(val value: String) : MarkdownInline()
     data class Bold(val value: String) : MarkdownInline()
     data class InlineCode(val value: String) : MarkdownInline()
+    data class Link(val text: String, val url: String) : MarkdownInline()
 }
 
 private val listItemRegex = Regex("[-*] (.+)")
+
+private fun findLinkUrlEnd(text: String, start: Int): Int {
+    var depth = 1
+    for (i in start until text.length) {
+        when (text[i]) {
+            '(' -> depth++
+            ')' -> if (--depth == 0) return i
+        }
+    }
+    return -1
+}
 
 /**
  * Strip C0 control characters (plus DEL) while keeping newlines and tabs, so raw
@@ -171,6 +193,19 @@ internal fun parseMarkdownInlines(text: String): List<MarkdownInline> {
     while (i < text.length) {
         val c = text[i]
         when {
+            c == '[' -> {
+                val labelEnd = text.indexOf(']', i + 1)
+                val urlStart = if (labelEnd != -1 && labelEnd + 1 < text.length && text[labelEnd + 1] == '(') labelEnd + 1 else -1
+                val urlEnd = if (urlStart != -1) findLinkUrlEnd(text, urlStart + 1) else -1
+                if (labelEnd > i + 1 && urlEnd > urlStart) {
+                    flushPlain()
+                    out += MarkdownInline.Link(text.substring(i + 1, labelEnd), text.substring(urlStart + 1, urlEnd))
+                    i = urlEnd + 1
+                } else {
+                    plain.append(c)
+                    i++
+                }
+            }
             c == '`' -> {
                 val end = text.indexOf('`', i + 1)
                 if (end == -1) {
@@ -239,16 +274,43 @@ private fun markdownBodyStyle() = typography.caption.copy(
 private fun inlineAnnotatedString(inlines: List<MarkdownInline>): AnnotatedString {
     val titleColor = colors.textTitle
     val codeBackground = colors.surface
+    val linkColor = colors.primary
     return buildAnnotatedString {
-        inlines.forEach { inline ->
-            when (inline) {
-                is MarkdownInline.Text -> append(inline.value)
-                is MarkdownInline.Bold -> withStyle(
-                    SpanStyle(fontWeight = FontWeight.Bold, color = titleColor),
-                ) { append(inline.value) }
-                is MarkdownInline.InlineCode -> withStyle(
-                    SpanStyle(fontFamily = FontFamily.Monospace, background = codeBackground),
-                ) { append(inline.value) }
+        appendInlineSpans(inlines, titleColor, codeBackground, linkColor)
+    }
+}
+
+private fun AnnotatedString.Builder.appendInlineSpans(
+    inlines: List<MarkdownInline>,
+    titleColor: Color,
+    codeBackground: Color,
+    linkColor: Color,
+) {
+    val linkStyle = SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)
+    inlines.forEach { inline ->
+        when (inline) {
+            is MarkdownInline.Text -> appendLinkified(inline.value, linkStyle)
+            is MarkdownInline.Bold -> withStyle(
+                SpanStyle(fontWeight = FontWeight.Bold, color = titleColor),
+            ) { append(inline.value) }
+            is MarkdownInline.InlineCode -> withStyle(
+                SpanStyle(fontFamily = FontFamily.Monospace, background = codeBackground),
+            ) { append(inline.value) }
+            is MarkdownInline.Link -> {
+                val label = parseMarkdownInlines(inline.text)
+                if (isHttpUrl(inline.url)) {
+                    pushLink(
+                        LinkAnnotation.Url(
+                            url = inline.url,
+                            styles = TextLinkStyles(style = linkStyle),
+                            linkInteractionListener = LinkInteractionListener { safeBrowse(inline.url) },
+                        ),
+                    )
+                    appendInlineSpans(label, titleColor, codeBackground, linkColor)
+                    pop()
+                } else {
+                    appendInlineSpans(label, titleColor, codeBackground, linkColor)
+                }
             }
         }
     }
