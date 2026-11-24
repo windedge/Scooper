@@ -32,6 +32,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
+import scooper.ui.components.LinkAwareText
+import scooper.ui.components.LinkContextArea
 import scooper.ui.theme.borderDefault
 import scooper.ui.theme.textMuted
 import scooper.ui.theme.textTitle
@@ -318,7 +320,9 @@ private fun AnnotatedString.Builder.appendInlineSpans(
 
 @Composable
 private fun MarkdownParagraph(inlines: List<MarkdownInline>) {
-    Text(text = inlineAnnotatedString(inlines), style = markdownBodyStyle())
+    LinkContextArea {
+        LinkAwareText(annotated = inlineAnnotatedString(inlines), style = markdownBodyStyle())
+    }
 }
 
 @Composable

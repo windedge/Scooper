@@ -39,6 +39,8 @@ import scooper.service.GitHubService
 import scooper.service.ScoopSearchApp
 import scooper.service.ScoopClient
 import scooper.ui.components.DetailMetadataRow
+import scooper.ui.components.LinkAwareText
+import scooper.ui.components.LinkContextArea
 import scooper.ui.components.ReleaseNoteCard
 import scooper.ui.components.SelectableContainer
 import scooper.ui.components.Tooltip
@@ -742,17 +744,19 @@ private fun SearchManifestContent(manifestContent: String?, manifestError: Strin
                         .horizontalScroll(horizontalState)
                         .padding(12.dp),
                 ) {
-                    SelectableContainer {
-                        val monoLinkStyle = SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline)
-                        val annotated = remember(manifestContent) { linkify(manifestContent, monoLinkStyle) }
-                        Text(
-                            annotated,
-                            style = typography.body2.copy(
-                                color = colors.onSurface,
-                                fontFamily = FontFamily.Monospace,
-                            ),
-                            softWrap = false,
-                        )
+                    LinkContextArea {
+                        SelectableContainer {
+                            val monoLinkStyle = SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline)
+                            val annotated = remember(manifestContent) { linkify(manifestContent, monoLinkStyle) }
+                            LinkAwareText(
+                                annotated = annotated,
+                                style = typography.body2.copy(
+                                    color = colors.onSurface,
+                                    fontFamily = FontFamily.Monospace,
+                                ),
+                                softWrap = false,
+                            )
+                        }
                     }
                 }
                 HorizontalScrollbar(

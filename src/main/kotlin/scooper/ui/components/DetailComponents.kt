@@ -133,16 +133,18 @@ fun ReleaseNoteCard(release: GitHubRelease) {
                 ))
             }
 
-            SelectableContainer {
-                Text(
-                    annotatedBody,
-                    style = typography.body2,
-                    maxLines = if (expanded) Int.MAX_VALUE else collapsedLineCount,
-                    overflow = TextOverflow.Ellipsis,
-                    onTextLayout = { result ->
-                        if (!expanded) needsToggle = result.didOverflowHeight
-                    },
-                )
+            LinkContextArea {
+                SelectableContainer {
+                    LinkAwareText(
+                        annotated = annotatedBody,
+                        style = typography.body2,
+                        maxLines = if (expanded) Int.MAX_VALUE else collapsedLineCount,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { result ->
+                            if (!expanded) needsToggle = result.didOverflowHeight
+                        },
+                    )
+                }
             }
             if (needsToggle || expanded) {
                 Row(

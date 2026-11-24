@@ -2261,3 +2261,7 @@ msgstr "Imena aplikacije ni mogoče določiti; najprej jo shranite v bucket ali 
 
 msgid "AI settings saved"
 msgstr "Nastavitve AI so shranjene"
+
+#: src\main\kotlin\scooper\ui\components\LinkContextMenu.kt:74
+msgid "Copy link"
+msgstr "Kopiraj povezavo"

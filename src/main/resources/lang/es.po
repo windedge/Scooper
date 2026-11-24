@@ -2236,3 +2236,7 @@ msgstr "No se puede determinar el nombre de la app; guárdala en un bucket o int
 
 msgid "AI settings saved"
 msgstr "Ajustes de IA guardados"
+
+#: src\main\kotlin\scooper\ui\components\LinkContextMenu.kt:74
+msgid "Copy link"
+msgstr "Copiar enlace"

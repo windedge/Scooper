@@ -2231,3 +2231,7 @@ msgstr ""
 
 msgid "AI settings saved"
 msgstr ""
+
+#: src\main\kotlin\scooper\ui\components\LinkContextMenu.kt:74
+msgid "Copy link"
+msgstr ""

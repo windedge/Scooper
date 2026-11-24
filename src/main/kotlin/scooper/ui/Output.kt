@@ -3,6 +3,8 @@ package scooper.ui
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import scooper.ui.components.LinkAwareText
+import scooper.ui.components.LinkContextArea
 import scooper.ui.components.SelectableContainer
 import androidx.compose.material.*
 import scooper.ui.icons.*
@@ -80,14 +82,16 @@ fun OutputScreen(onBack: () -> Unit = {}) {
             val showScrollButtons by remember { derivedStateOf { scrollState.maxValue > 0 } }
 
             val annotatedString = remember(output) { parseAnsiColorsLinkified(output) }
-            SelectableContainer {
-                Text(
-                    text = annotatedString,
-                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(scrollState),
-                    style = MaterialTheme.typography.caption.copy(
-                        color = MaterialTheme.colors.onSurface
-                    ),
-                )
+            LinkContextArea {
+                SelectableContainer {
+                    LinkAwareText(
+                        annotated = annotatedString,
+                        modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(scrollState),
+                        style = MaterialTheme.typography.caption.copy(
+                            color = MaterialTheme.colors.onSurface
+                        ),
+                    )
+                }
             }
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawRoundRect(

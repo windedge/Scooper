@@ -56,6 +56,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
+import scooper.ui.components.LinkAwareText
+import scooper.ui.components.LinkContextArea
 import androidx.compose.ui.unit.sp
 import scooper.ui.components.SelectableContainer
 import scooper.util.cursorHand
@@ -327,7 +329,7 @@ internal fun ManifestPreviewCard(
                     )
                     .background(colors.inputBackground),
             ) {
-                val previewContent: @Composable () -> Unit = { SelectableContainer {
+                val previewContent: @Composable () -> Unit = { LinkContextArea { SelectableContainer {
                     if (showDiff && previousRev != null && detailedDiff.isNotEmpty()) {
                         // No own vertical scrolling: the card-level scroll handles
                         // overflow when the card is height bound.
@@ -382,8 +384,8 @@ internal fun ManifestPreviewCard(
                     } else {
                         val monoLinkStyle = SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline)
                         val annotated = remember(manifestJson) { linkify(manifestJson, monoLinkStyle) }
-                        Text(
-                            annotated,
+                        LinkAwareText(
+                            annotated = annotated,
                             style = typography.body2.copy(
                                 color = colors.onSurface,
                                 fontFamily = FontFamily.Monospace,
@@ -399,7 +401,7 @@ internal fun ManifestPreviewCard(
                                 .padding(14.dp),
                         )
                     }
-                } }
+                } } }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

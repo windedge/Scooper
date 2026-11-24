@@ -2249,3 +2249,7 @@ msgstr "Не удалось определить имя приложения; с
 
 msgid "AI settings saved"
 msgstr "Настройки ИИ сохранены"
+
+#: src\main\kotlin\scooper\ui\components\LinkContextMenu.kt:74
+msgid "Copy link"
+msgstr "Копировать ссылку"
