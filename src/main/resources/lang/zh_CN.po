@@ -1,1 +1,2242 @@
-[Chinese content removed from history]
+# Simplified Chinese translations for Scooper
+# This file is auto-generated, DO NOT EDIT manually
+msgid ""
+msgstr ""
+"Project-Id-Version: Scooper\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-29 10:00+0800\n"
+"PO-Revision-Date: 2025-05-29 10:00+0800\n"
+"Last-Translator: Scooper\n"
+"Language-Team: zh_CN\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Scooper\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: tr;trn:1,2;trc:1c,2\n"
+
+#: src\main\kotlin\scooper\ui\App.kt:171
+#: src\main\kotlin\scooper\ui\App.kt:175
+msgid "No Results"
+msgstr "\u65e0\u7ed3\u679c"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:314
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:378
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:639
+msgid "Copy to clipboard"
+msgstr "\u590d\u5236\u5230\u526a\u8d34\u677f"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:317
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:381
+#: src\main\kotlin\scooper\ui\Output.kt:63
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:445
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:461
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:642
+#: src\main\kotlin\scooper\ui\components\DetailComponents.kt:160
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:548
+msgid "Copy"
+msgstr "\u590d\u5236"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:66
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:369
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:63
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:616
+msgid "Manifest"
+msgstr "\u6e05\u5355"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:428
+msgid "Not a GitHub repository."
+msgstr "\u4e0d\u662f GitHub \u4ed3\u5e93\u3002"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:448
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:711
+msgid "No releases found."
+msgstr "\u672a\u627e\u5230\u53d1\u5e03\u7248\u672c\u3002"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:472
+msgid "Manifest not found."
+msgstr "\u672a\u627e\u5230\u6e05\u5355\u3002"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:525
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:492
+msgid "Version"
+msgstr "\u7248\u672c"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:550
+msgid "Status"
+msgstr "\u72b6\u6001"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:553
+msgid "Failed"
+msgstr "\u5931\u8d25"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:554
+msgid "Update Available"
+msgstr "\u6709\u53ef\u7528\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:555
+msgid "Not Installed"
+msgstr "\u672a\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:574
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:501
+msgid "Homepage"
+msgstr "\u4e3b\u9875"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:584
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:513
+msgid "License"
+msgstr "\u8bb8\u53ef\u8bc1"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:594
+msgid "Added"
+msgstr "\u6dfb\u52a0\u65f6\u95f4"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:602
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:549
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:522
+msgid "Updated"
+msgstr "\u66f4\u65b0\u65f6\u95f4"
+
+#: src\main\kotlin\scooper\ui\AppCard.kt:190
+#: src\main\kotlin\scooper\ui\AppGrid.kt:181
+msgid "No description available."
+msgstr "\u6682\u65e0\u63cf\u8ff0\u3002"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:67
+msgid "Configured Buckets"
+msgstr "\u5df2\u914d\u7f6e\u7684\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:74
+msgid "Manage repositories where Scoop looks for packages."
+msgstr "\u7ba1\u7406 Scoop \u67e5\u627e\u8f6f\u4ef6\u5305\u7684\u4ed3\u5e93\u3002"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:123
+msgid "KNOWN BUCKETS"
+msgstr "\u5df2\u77e5\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:147
+#, java-format
+msgid "Are you sure you want to delete '{{name}}'?"
+msgstr "\u786e\u5b9a\u8981\u5220\u9664 '{{name}}' \u5417\uff1f"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:148
+msgid "Delete Bucket"
+msgstr "\u5220\u9664\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:149
+#: src\main\kotlin\scooper\ui\Cleanup.kt:406
+msgid "Delete"
+msgstr "\u5220\u9664"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:93
+#: src\main\kotlin\scooper\ui\Bucket.kt:160
+msgid "Add Bucket"
+msgstr "\u6dfb\u52a0\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:166
+msgid "Repository URL is required"
+msgstr "\u4ed3\u5e93 URL \u5fc5\u586b"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:167
+msgid "URL must start with http:// or https://"
+msgstr "URL \u5fc5\u987b\u4ee5 http:// \u6216 https:// \u5f00\u5934"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:181
+msgid "Add"
+msgstr "\u6dfb\u52a0"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:190
+msgid "Add a custom Scoop bucket by name and repository URL."
+msgstr "\u901a\u8fc7\u540d\u79f0\u548c\u4ed3\u5e93 URL \u6dfb\u52a0\u81ea\u5b9a\u4e49 Scoop \u4ed3\u5e93\u3002"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:197
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:355
+msgid "Bucket Name"
+msgstr "\u4ed3\u5e93\u540d\u79f0"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:208
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:368
+msgid "e.g. extras"
+msgstr "\u4f8b\u5982 extras"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:214
+msgid "Name is required"
+msgstr "\u540d\u79f0\u5fc5\u586b"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:214
+msgid "Used as the local bucket alias in Scoop."
+msgstr "\u7528\u4f5c Scoop \u4e2d\u7684\u672c\u5730\u4ed3\u5e93\u522b\u540d\u3002"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:222
+msgid "Repository URL"
+msgstr "\u4ed3\u5e93 URL"
+
+#: src\main\kotlin\scooper\ui\Bucket.kt:233
+msgid "https://github.com/..."
+msgstr "https://github.com/..."
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:66
+#: src\main\kotlin\scooper\ui\Sidebar.kt:84
+#: src\main\kotlin\scooper\ui\Sidebar.kt:216
+#: src\main\kotlin\scooper\ui\Sidebar.kt:223
+msgid "Cleanup"
+msgstr "\u6e05\u7406"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:74
+msgid "Free up disk space by removing old versions and downloaded cache files."
+msgstr "\u901a\u8fc7\u5220\u9664\u65e7\u7248\u672c\u548c\u4e0b\u8f7d\u7f13\u5b58\u6765\u91ca\u653e\u78c1\u76d8\u7a7a\u95f4\u3002"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:88
+msgid "Download Cache"
+msgstr "\u4e0b\u8f7d\u7f13\u5b58"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:94
+#: src\main\kotlin\scooper\ui\Cleanup.kt:102
+#: src\main\kotlin\scooper\ui\Cleanup.kt:148
+#: src\main\kotlin\scooper\ui\Cleanup.kt:156
+#: src\main\kotlin\scooper\ui\Cleanup.kt:239
+msgid "Rescan"
+msgstr "\u91cd\u65b0\u626b\u63cf"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:118
+#: src\main\kotlin\scooper\ui\Cleanup.kt:305
+#, java-format
+msgid "Total Size: {{size}}"
+msgstr "\u603b\u5927\u5c0f\uff1a{{size}}"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:141
+msgid "Old Versions"
+msgstr "\u65e7\u7248\u672c"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:222
+#: src\main\kotlin\scooper\ui\Cleanup.kt:226
+msgid "Clear Cache"
+msgstr "\u6e05\u7406\u7f13\u5b58"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:249
+msgid "Open Directory"
+msgstr "\u6253\u5f00\u76ee\u5f55"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:290
+msgid "Great, old versions have been cleaned up."
+msgstr "\u5f88\u597d\uff0c\u65e7\u7248\u672c\u5df2\u6e05\u7406\u5b8c\u6bd5\u3002"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:348
+#: src\main\kotlin\scooper\ui\components\DetailComponents.kt:155
+#: src\main\kotlin\scooper\ui\create\CreateExecution.kt:201
+msgid "Show less"
+msgstr "\u6536\u8d77"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:348
+#: src\main\kotlin\scooper\ui\components\DetailComponents.kt:155
+#: src\main\kotlin\scooper\ui\create\CreateExecution.kt:201
+msgid "Show more"
+msgstr "\u5c55\u5f00\u66f4\u591a"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:385
+#, java-format
+msgid "{{count}} old versions"
+msgstr "{{count}} \u4e2a\u65e7\u7248\u672c"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:394
+msgid "*global*"
+msgstr "*\u5168\u5c40*"
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:198
+msgid "Cleaning..."
+msgstr "\u6e05\u7406\u4e2d..."
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:206
+msgid "Scanning..."
+msgstr "\u626b\u63cf\u4e2d..."
+
+#: src\main\kotlin\scooper\ui\Cleanup.kt:319
+msgid "Clean All"
+msgstr "\u5168\u90e8\u6e05\u7406"
+
+#: src\main\kotlin\scooper\ui\Main.kt:471
+#: src\main\kotlin\scooper\ui\Sidebar.kt:153
+#: src\main\kotlin\scooper\ui\Sidebar.kt:160
+msgid "Scooper"
+msgstr "Scooper"
+
+#: src\main\kotlin\scooper\ui\Main.kt:479
+msgid "Scoop Package Manager GUI"
+msgstr "Scoop \u5305\u7ba1\u7406\u5668\u56fe\u5f62\u754c\u9762"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:75
+msgid "More Actions"
+msgstr "\u66f4\u591a\u64cd\u4f5c"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:183
+msgid "Refreshing Scoop (Ctrl+Click: Full Reload)"
+msgstr "\u5237\u65b0 Scoop\uff08Ctrl+\u70b9\u51fb\uff1a\u5b8c\u5168\u91cd\u8f7d\uff09"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:214
+msgid "Refreshing"
+msgstr "\u5237\u65b0\u4e2d"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:216
+msgid "Add Bucket: "
+msgstr "\u6dfb\u52a0\u4ed3\u5e93\uff1a"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:220
+msgid "Remove Bucket: "
+msgstr "\u5220\u9664\u4ed3\u5e93\uff1a"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:224
+msgid "Download: "
+msgstr "\u4e0b\u8f7d\uff1a"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:228
+#: src\main\kotlin\scooper\ui\Navigation.kt:232
+msgid "Install: "
+msgstr "\u5b89\u88c5\uff1a"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:236
+msgid "Uninstall: "
+msgstr "\u5378\u8f7d\uff1a"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:240
+msgid "Update: "
+msgstr "\u66f4\u65b0\uff1a"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:260
+msgid "Reorder Task"
+msgstr "\u8c03\u6574\u4efb\u52a1\u987a\u5e8f"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:82
+#: src\main\kotlin\scooper\ui\Navigation.kt:84
+#: src\main\kotlin\scooper\ui\Sidebar.kt:85
+#: src\main\kotlin\scooper\ui\Sidebar.kt:247
+#: src\main\kotlin\scooper\ui\Sidebar.kt:254
+msgid "Settings"
+msgstr "\u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:92
+#: src\main\kotlin\scooper\ui\Navigation.kt:94
+msgid "View Logs"
+msgstr "\u67e5\u770b\u65e5\u5fd7"
+
+#: src\main\kotlin\scooper\ui\Navigation.kt:102
+#: src\main\kotlin\scooper\ui\Navigation.kt:104
+#: src\main\kotlin\scooper\ui\Route.kt:23
+#: src\main\kotlin\scooper\ui\Settings.kt:792
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:33
+msgid "About"
+msgstr "\u5173\u4e8e"
+
+#: src\main\kotlin\scooper\ui\Output.kt:70
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:710
+msgid "Clear"
+msgstr "\u6e05\u9664"
+
+#: src\main\kotlin\scooper\ui\Search.kt:81
+msgid "Best Match"
+msgstr "\u6700\u4f73\u5339\u914d"
+
+#: src\main\kotlin\scooper\ui\Search.kt:82
+#: src\main\kotlin\scooper\ui\Search.kt:88
+msgid "Recently Updated"
+msgstr "\u6700\u8fd1\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\Search.kt:83
+#: src\main\kotlin\scooper\ui\Search.kt:89
+msgid "Recently Added"
+msgstr "\u6700\u8fd1\u6dfb\u52a0"
+
+#: src\main\kotlin\scooper\service\ScoopSearchService.kt:55
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:55
+#: src\main\kotlin\scooper\ui\Search.kt:84
+#: src\main\kotlin\scooper\ui\Search.kt:90
+msgid "Name"
+msgstr "\u540d\u79f0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:223
+#: src\main\kotlin\scooper\ui\Search.kt:152
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:326
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:334
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:628
+msgid "Search"
+msgstr "\u641c\u7d22"
+
+#: src\main\kotlin\scooper\ui\Search.kt:264
+#: src\main\kotlin\scooper\ui\Search.kt:271
+msgid "List View"
+msgstr "\u5217\u8868\u89c6\u56fe"
+
+#: src\main\kotlin\scooper\ui\Search.kt:277
+#: src\main\kotlin\scooper\ui\Search.kt:284
+msgid "Grid View"
+msgstr "\u7f51\u683c\u89c6\u56fe"
+
+#: src\main\kotlin\scooper\ui\Search.kt:300
+msgid "Waterfall Scroll"
+msgstr "\u7011\u5e03\u6d41"
+
+#: src\main\kotlin\scooper\data\Config.kt:54
+#: src\main\kotlin\scooper\ui\Search.kt:307
+#: src\main\kotlin\scooper\ui\Settings.kt:271
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:126
+msgid "Waterfall"
+msgstr "\u7011\u5e03\u6d41"
+
+#: src\main\kotlin\scooper\ui\Search.kt:313
+msgid "Paginated"
+msgstr "\u5206\u9875"
+
+#: src\main\kotlin\scooper\data\Config.kt:55
+#: src\main\kotlin\scooper\ui\Search.kt:320
+#: src\main\kotlin\scooper\ui\Settings.kt:272
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:127
+msgid "Pagination"
+msgstr "\u5206\u9875"
+
+#: src\main\kotlin\scooper\ui\Search.kt:359
+#: src\main\kotlin\scooper\ui\components\SegmentedControl.kt:48
+msgid "All Installed"
+msgstr "\u5168\u90e8\u5df2\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\Search.kt:373
+#: src\main\kotlin\scooper\ui\components\SegmentedControl.kt:54
+msgid "Updates"
+msgstr "\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\Search.kt:418
+#: src\main\kotlin\scooper\ui\Search.kt:463
+msgid "All Buckets"
+msgstr "\u6240\u6709\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Search.kt:602
+msgid "Ascending"
+msgstr "\u5347\u5e8f"
+
+#: src\main\kotlin\scooper\ui\Search.kt:602
+msgid "Descending"
+msgstr "\u964d\u5e8f"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:186
+msgid "General Settings"
+msgstr "\u901a\u7528\u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:186
+msgid "Manage core configuration for Scoop."
+msgstr "\u7ba1\u7406 Scoop \u7684\u6838\u5fc3\u914d\u7f6e\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:190
+msgid "Proxy"
+msgstr "\u4ee3\u7406"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:191
+msgid "By default, Scoop will use the proxy settings from Internet Options, but with anonymous authentication."
+msgstr "\u9ed8\u8ba4\u60c5\u51b5\u4e0b\uff0cScoop \u4f1a\u4f7f\u7528 Internet \u9009\u9879\u4e2d\u7684\u4ee3\u7406\u8bbe\u7f6e\uff0c\u4f46\u4f7f\u7528\u533f\u540d\u8ba4\u8bc1\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:198
+msgid "Proxy Address:"
+msgstr "\u4ee3\u7406\u5730\u5740\uff1a"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:226
+msgid "Enable Aria2"
+msgstr "\u542f\u7528 Aria2"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:227
+msgid "Aria2c will be used for downloading of artifacts to speed up transfers."
+msgstr "Aria2c \u5c06\u7528\u4e8e\u4e0b\u8f7d\u6587\u4ef6\u4ee5\u52a0\u901f\u4f20\u8f93\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:320
+msgid "UI Settings"
+msgstr "\u754c\u9762\u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:320
+msgid "Customize the application appearance."
+msgstr "\u81ea\u5b9a\u4e49\u5e94\u7528\u7a0b\u5e8f\u5916\u89c2\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:343
+msgid "Auto Refresh"
+msgstr "\u81ea\u52a8\u5237\u65b0"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:344
+msgid "When enabled, Scooper will automatically run \"scoop update\" to check for updates."
+msgstr "\u542f\u7528\u540e\uff0cScooper \u5c06\u81ea\u52a8\u8fd0\u884c \"scoop update\" \u6765\u68c0\u67e5\u66f4\u65b0\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:358
+msgid "Refresh on Startup"
+msgstr "\u542f\u52a8\u65f6\u5237\u65b0"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:359
+msgid "Run \"scoop update\" once after startup."
+msgstr "\u542f\u52a8\u540e\u8fd0\u884c\u4e00\u6b21 \"scoop update\"\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:372
+msgid "Periodic Refresh"
+msgstr "\u5b9a\u65f6\u5237\u65b0"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:373
+msgid "Periodically run \"scoop update\" at a fixed interval."
+msgstr "\u6309\u56fa\u5b9a\u95f4\u9694\u5b9a\u671f\u8fd0\u884c \"scoop update\"\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:387
+msgid "Interval"
+msgstr "\u95f4\u9694"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:388
+msgid "How often to check for updates."
+msgstr "\u591a\u4e45\u68c0\u67e5\u4e00\u6b21\u66f4\u65b0\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:403
+msgid "Language"
+msgstr "\u8bed\u8a00"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:404
+msgid "Choose the display language."
+msgstr "\u9009\u62e9\u663e\u793a\u8bed\u8a00\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:488
+msgid "Switch Theme"
+msgstr "\u5207\u6362\u4e3b\u9898"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:498
+msgid "Default View Mode"
+msgstr "\u9ed8\u8ba4\u89c6\u56fe\u6a21\u5f0f"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:499
+msgid "Choose how packages are displayed in the list."
+msgstr "\u9009\u62e9\u8f6f\u4ef6\u5305\u5728\u5217\u8868\u4e2d\u7684\u663e\u793a\u65b9\u5f0f\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:510
+msgid "Default Pagination Mode"
+msgstr "\u9ed8\u8ba4\u5206\u9875\u6a21\u5f0f"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:511
+msgid "Choose how packages are paginated."
+msgstr "\u9009\u62e9\u8f6f\u4ef6\u5305\u7684\u5206\u9875\u65b9\u5f0f\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:465
+msgid "Font Size"
+msgstr "\u5b57\u4f53\u5927\u5c0f"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:466
+msgid "Adjust the application font size. Changes take effect immediately."
+msgstr "\u8c03\u6574\u5e94\u7528\u7a0b\u5e8f\u5b57\u4f53\u5927\u5c0f\u3002\u66f4\u6539\u7acb\u5373\u751f\u6548\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:792
+msgid "Information about this application."
+msgstr "\u5173\u4e8e\u6b64\u5e94\u7528\u7a0b\u5e8f\u7684\u4fe1\u606f\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:817
+msgid "GitHub"
+msgstr "GitHub"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:810
+#, java-format
+msgid "Version: {{version}}"
+msgstr "\u7248\u672c\uff1a{{version}}"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:78
+#: src\main\kotlin\scooper\ui\Sidebar.kt:173
+#: src\main\kotlin\scooper\ui\Sidebar.kt:180
+msgid "Discover"
+msgstr "\u53d1\u73b0"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:83
+#: src\main\kotlin\scooper\ui\Sidebar.kt:201
+#: src\main\kotlin\scooper\ui\Sidebar.kt:208
+msgid "Buckets"
+msgstr "\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:171
+msgid "LIBRARY"
+msgstr "\u5e93"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:199
+msgid "SOURCES"
+msgstr "\u6e90"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:214
+msgid "TOOLS"
+msgstr "\u5de5\u5177"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:90
+#: src\main\kotlin\scooper\ui\Sidebar.kt:227
+#: src\main\kotlin\scooper\ui\Sidebar.kt:231
+msgid "Search Online"
+msgstr "\u5728\u7ebf\u641c\u7d22"
+
+#: src\main\kotlin\scooper\ui\StatusBar.kt:56
+msgid "Show Console Logs"
+msgstr "\u663e\u793a\u63a7\u5236\u53f0\u65e5\u5fd7"
+
+#: src\main\kotlin\scooper\ui\StatusBar.kt:76
+msgid "Console"
+msgstr "\u63a7\u5236\u53f0"
+
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:54
+#, java-format
+msgid "Select Version — {{name}}"
+msgstr "\u9009\u62e9\u7248\u672c \u2014 {{name}}"
+
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:59
+#, java-format
+msgid "{{count}} version(s) available"
+msgstr "{{count}} \u4e2a\u53ef\u7528\u7248\u672c"
+
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:89
+msgid "No versions available"
+msgstr "\u65e0\u53ef\u7528\u7248\u672c"
+
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:162
+msgid "(installed)"
+msgstr "(\u5df2\u5b89\u88c5)"
+
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:183
+msgid "Git"
+msgstr "Git"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:300
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:306
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:332
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:215
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:201
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:577
+msgid "Install"
+msgstr "\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:222
+msgid "Global"
+msgstr "\u5168\u5c40"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:241
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:254
+#: src\main\kotlin\scooper\ui\VersionPicker.kt:123
+msgid "Close"
+msgstr "\u5173\u95ed"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:333
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:68
+#: src\main\kotlin\scooper\ui\components\ConfirmDialog.kt:59
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:666
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:363
+msgid "Cancel"
+msgstr "\u53d6\u6d88"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:68
+msgid "Waiting"
+msgstr "\u7b49\u5f85\u4e2d"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:94
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:579
+msgid "Update"
+msgstr "\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:329
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:393
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:657
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:130
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:589
+msgid "Open"
+msgstr "\u6253\u5f00"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:166
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:251
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:272
+msgid "Uninstall"
+msgstr "\u5378\u8f7d"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:262
+#, java-format
+msgid "Open {{path}}"
+msgstr "\u6253\u5f00 {{path}}"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:230
+msgid "Install Globally"
+msgstr "\u5168\u5c40\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:236
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:280
+msgid "Download Only"
+msgstr "\u4ec5\u4e0b\u8f7d"
+
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:243
+#: src\main\kotlin\scooper\ui\components\ActionButton.kt:289
+msgid "Install Version..."
+msgstr "\u5b89\u88c5\u6307\u5b9a\u7248\u672c..."
+
+#: src\main\kotlin\scooper\ui\components\ConfirmDialog.kt:71
+msgid "OK"
+msgstr "\u786e\u5b9a"
+
+#: src\main\kotlin\scooper\ui\components\PaginationBar.kt:44
+msgid "Rows per page:"
+msgstr "\u6bcf\u9875\u884c\u6570\uff1a"
+
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:361
+msgid "SETTINGS"
+msgstr "\u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:291
+msgid "Discard"
+msgstr "\u653e\u5f03\u66f4\u6539"
+
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:304
+msgid "Apply Changes"
+msgstr "\u5e94\u7528\u66f4\u6539"
+
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:352
+msgid "Back"
+msgstr "\u8fd4\u56de"
+
+#: src\main\kotlin\scooper\service\ScoopSearchService.kt:112
+msgid "Invalid server response"
+msgstr "\u670d\u52a1\u5668\u54cd\u5e94\u65e0\u6548"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:326
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:390
+msgid "Open in editor"
+msgstr "\u5728\u7f16\u8f91\u5668\u4e2d\u6253\u5f00"
+
+#: src\main\kotlin\scooper\service\ScoopSearchService.kt:54
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:54
+msgid "Best match"
+msgstr "\u6700\u4f73\u5339\u914d"
+
+#: src\main\kotlin\scooper\service\ScoopSearchService.kt:56
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:56
+msgid "Newest"
+msgstr "\u6700\u65b0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:142
+#, java-format
+msgid "No results found for \"{{query}}\""
+msgstr "\u672a\u627e\u5230 \"{{query}}\" \u7684\u7ed3\u679c"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:266
+msgid "Official buckets"
+msgstr "\u5b98\u65b9\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:266
+msgid "All buckets"
+msgstr "\u6240\u6709\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:283
+msgid "Search options"
+msgstr "\u641c\u7d22\u9009\u9879"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:300
+msgid "Sorting"
+msgstr "\u6392\u5e8f"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:324
+msgid "Filtering"
+msgstr "\u7b5b\u9009"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:329
+msgid "Official buckets only"
+msgstr "\u4ec5\u5b98\u65b9\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:334
+msgid "Distinct manifests only"
+msgstr "\u4ec5\u4e0d\u540c\u7684\u6e05\u5355"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:342
+msgid "Option"
+msgstr "\u9009\u9879"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:347
+msgid "Show bucket name"
+msgstr "\u663e\u793a\u4ed3\u5e93\u540d\u79f0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:409
+#, java-format
+msgid "Found {{count}} result for \"{{query}}\""
+msgid_plural "Found {{count}} results for \"{{query}}\""
+msgstr[0] "\u627e\u5230 \"{{query}}\" \u7684 {{count}} \u4e2a\u7ed3\u679c"
+msgstr[1] "\u627e\u5230 \"{{query}}\" \u7684 {{count}} \u4e2a\u7ed3\u679c"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:415
+#, java-format
+msgid "Found {{count}} result"
+msgid_plural "Found {{count}} results"
+msgstr[0] "\u627e\u5230 {{count}} \u4e2a\u7ed3\u679c"
+msgstr[1] "\u627e\u5230 {{count}} \u4e2a\u7ed3\u679c"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:626
+msgid "Updated today"
+msgstr "\u4eca\u5929\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:627
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:628
+#, java-format
+msgid "Updated {{n}} day ago"
+msgid_plural "Updated {{n}} days ago"
+msgstr[0] "{{n}} \u5929\u524d\u66f4\u65b0"
+msgstr[1] "{{n}} \u5929\u524d\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:631
+#, java-format
+msgid "Updated {{n}} month ago"
+msgid_plural "Updated {{n}} months ago"
+msgstr[0] "{{n}} \u4e2a\u6708\u524d\u66f4\u65b0"
+msgstr[1] "{{n}} \u4e2a\u6708\u524d\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:635
+#, java-format
+msgid "Updated {{n}} year ago"
+msgid_plural "Updated {{n}} years ago"
+msgstr[0] "{{n}} \u5e74\u524d\u66f4\u65b0"
+msgstr[1] "{{n}} \u5e74\u524d\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:678
+msgid "Search packages curated by"
+msgstr "\u641c\u7d22\u7531\u4ee5\u4e0b\u7ef4\u62a4\u7684\u8f6f\u4ef6\u5305"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:687
+msgid "· Supported search syntax:"
+msgstr "\u00b7 \u652f\u6301\u7684\u641c\u7d22\u8bed\u6cd5\uff1a"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:692
+msgid "Search name and description"
+msgstr "\u641c\u7d22\u540d\u79f0\u548c\u63cf\u8ff0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:693
+msgid "Both terms required"
+msgstr "\u4e24\u4e2a\u8bcd\u90fd\u5fc5\u987b\u51fa\u73b0"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:694
+msgid "Either term"
+msgstr "\u4efb\u4e00\u6761\u4ef6\u6ee1\u8db3"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:695
+msgid "Exclude term"
+msgstr "\u6392\u9664\u6761\u4ef6"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:696
+msgid "Exact phrase"
+msgstr "\u7cbe\u786e\u77ed\u8bed"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:697
+msgid "Limit to bucket"
+msgstr "\u9650\u5b9a\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:698
+msgid "List all in bucket"
+msgstr "\u5217\u51fa\u4ed3\u5e93\u4e2d\u6240\u6709\u8f6f\u4ef6\u5305"
+
+#: src\main\kotlin\scooper\ui\ScoopSearch.kt:216
+msgid "Search packages..."
+msgstr "\u641c\u7d22\u8f6f\u4ef6\u5305..."
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:65
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:62
+msgid "Changelog"
+msgstr "\u66f4\u65b0\u65e5\u5fd7"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:135
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:140
+msgid "Manifest not available."
+msgstr "\u6e05\u5355\u4e0d\u53ef\u7528\u3002"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:267
+#, java-format
+msgid "scoop install {{bucket}}/{{name}}"
+msgstr "scoop install {{bucket}}/{{name}}"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:294
+msgid "Installing..."
+msgstr "\u5b89\u88c5\u4e2d..."
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:331
+#, java-format
+msgid "Install {{name}}"
+msgstr "\u5b89\u88c5 {{name}}"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:347
+msgid "This will install the app and its bucket if not already added."
+msgstr "\u8fd9\u5c06\u5b89\u88c5\u5e94\u7528\u5e76\u81ea\u52a8\u6dfb\u52a0\u4ed3\u5e93\uff08\u5982\u679c\u5c1a\u672a\u6dfb\u52a0\uff09\u3002"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:374
+msgid "Bucket name is required"
+msgstr "\u4ed3\u5e93\u540d\u79f0\u5fc5\u586b"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:374
+msgid "Bucket name used locally by Scoop."
+msgstr "\u7528\u4f5c Scoop \u4e2d\u7684\u672c\u5730\u4ed3\u5e93\u522b\u540d\u3002"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:383
+msgid "Commands"
+msgstr "\u547d\u4ee4"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:307
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:586
+msgid "View releases on GitHub"
+msgstr "\u5728 GitHub \u4e0a\u67e5\u770b\u53d1\u5e03"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:654
+msgid "Open manifest page"
+msgstr "\u6253\u5f00\u6e05\u5355\u9875\u9762"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:697
+msgid "View manifest instead"
+msgstr "\u6539\u4e3a\u67e5\u770b\u6e05\u5355"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:769
+msgid "Loading manifest..."
+msgstr "\u6b63\u5728\u52a0\u8f7d\u6e05\u5355..."
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:824
+msgid "Today"
+msgstr "\u4eca\u5929"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:825
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:826
+#, java-format
+msgid "{{n}} day ago"
+msgid_plural "{{n}} days ago"
+msgstr[0] "{{n}} \u5929\u524d"
+msgstr[1] "{{n}} \u5929\u524d"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:829
+#, java-format
+msgid "{{n}} month ago"
+msgid_plural "{{n}} months ago"
+msgstr[0] "{{n}} \u4e2a\u6708\u524d"
+msgstr[1] "{{n}} \u4e2a\u6708\u524d"
+
+#: src\main\kotlin\scooper\ui\ScoopSearchDetailPanel.kt:833
+#, java-format
+msgid "{{n}} year ago"
+msgid_plural "{{n}} years ago"
+msgstr[0] "{{n}} \u5e74\u524d"
+msgstr[1] "{{n}} \u5e74\u524d"
+
+#: src\main\kotlin\scooper\ui\Search.kt:506
+msgid "Sort By"
+msgstr "\u6392\u5e8f\u65b9\u5f0f"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:199
+msgid "[username:password@]host:port"
+msgstr "[\u7528\u6237\u540d:\u5bc6\u7801@]\u4e3b\u673a:\u7aef\u53e3"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:523
+msgid "System Tray Icon"
+msgstr "\u7cfb\u7edf\u6258\u76d8\u56fe\u6807"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:524
+msgid "Keep a tray icon in the taskbar. Closing the window hides it to tray instead of exiting."
+msgstr "\u5728\u4efb\u52a1\u680f\u4fdd\u7559\u6258\u76d8\u56fe\u6807\u3002\u5173\u95ed\u7a97\u53e3\u4f1a\u5c06\u5176\u9690\u85cf\u5230\u6258\u76d8\uff0c\u800c\u4e0d\u662f\u76f4\u63a5\u9000\u51fa\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:540
+msgid "Show FPS"
+msgstr "\u663e\u793a\u5e27\u7387"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:541
+msgid "Display frame rate in the status bar. This setting is not persisted."
+msgstr "\u5728\u72b6\u6001\u680f\u4e2d\u663e\u793a\u5e27\u7387\u3002\u6b64\u8bbe\u7f6e\u4e0d\u4f1a\u6301\u4e45\u5316\u3002"
+
+#: src\main\kotlin\scooper\ui\components\DetailComponents.kt:112
+msgid "View on GitHub"
+msgstr "\u5728 GitHub \u4e0a\u67e5\u770b"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:223
+msgid "Dropdown Arrow"
+msgstr "\u4e0b\u62c9\u7bad\u5934"
+
+#: src\main\kotlin\scooper\ui\components\Link.kt:93
+msgid "Open Link"
+msgstr "\u6253\u5f00\u94fe\u63a5"
+
+#: src\main\kotlin\scooper\ui\Route.kt:20
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:31
+msgid "General"
+msgstr "\u901a\u7528"
+
+#: src\main\kotlin\scooper\ui\Route.kt:21
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:32
+msgid "UI"
+msgstr "\u754c\u9762"
+
+#: src\main\kotlin\scooper\util\TrayManager.kt:57
+msgid "Show Scooper"
+msgstr "\u663e\u793a Scooper"
+
+#: src\main\kotlin\scooper\util\TrayManager.kt:66
+msgid "Exit"
+msgstr "\u9000\u51fa"
+
+#: src\main\kotlin\scooper\viewmodels\AppsViewModel.kt:335
+#: src\main\kotlin\scooper\viewmodels\ScoopSearchViewModel.kt:148
+#, java-format
+msgid "Failed to add {{name}}."
+msgstr "\u6dfb\u52a0 {{name}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\AppsViewModel.kt:337
+#, java-format
+msgid "{{name}} has been added."
+msgstr "{{name}} \u5df2\u6dfb\u52a0\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\AppsViewModel.kt:461
+#, java-format
+msgid "Failed to get manifest for {{name}}@{{version}}."
+msgstr "\u83b7\u53d6 {{name}}@{{version}} \u7684\u6e05\u5355\u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\AppsViewModel.kt:474
+#, java-format
+msgid "Failed to install {{name}}@{{version}}."
+msgstr "\u5b89\u88c5 {{name}}@{{version}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\AppsViewModel.kt:476
+#, java-format
+msgid "{{name}}@{{version}} has been installed."
+msgstr "{{name}}@{{version}} \u5df2\u5b89\u88c5\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ScoopSearchViewModel.kt:222
+msgid "Unable to connect to search server. Please check your network."
+msgstr "\u65e0\u6cd5\u8fde\u63a5\u5230\u641c\u7d22\u670d\u52a1\u5668\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ScoopSearchViewModel.kt:223
+msgid "Unable to reach search server. Please check your network."
+msgstr "\u65e0\u6cd5\u8bbf\u95ee\u641c\u7d22\u670d\u52a1\u5668\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ScoopSearchViewModel.kt:224
+msgid "Search server timed out. Please try again."
+msgstr "\u641c\u7d22\u670d\u52a1\u5668\u8d85\u65f6\uff0c\u8bf7\u91cd\u8bd5\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ScoopSearchViewModel.kt:225
+msgid "Connection to search server failed. Please try again."
+msgstr "\u8fde\u63a5\u641c\u7d22\u670d\u52a1\u5668\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ScoopSearchViewModel.kt:226
+msgid "Search failed. Please try again."
+msgstr "\u641c\u7d22\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:165
+#: src\main\kotlin\scooper\ui\Settings.kt:424
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:84
+msgid "Default"
+msgstr "\u9ed8\u8ba4"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:166
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:85
+msgid "None"
+msgstr "\u65e0"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:167
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:86
+msgid "Custom"
+msgstr "\u81ea\u5b9a\u4e49"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:207
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:101
+msgid "Invalid proxy address."
+msgstr "\u65e0\u6548\u7684\u4ee3\u7406\u5730\u5740\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:421
+msgid "Interface Font"
+msgstr "\u754c\u9762\u5b57\u4f53"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:422
+msgid "Choose the font used to render the interface. Changes take effect immediately."
+msgstr "\u9009\u62e9\u754c\u9762\u4f7f\u7528\u7684\u5b57\u4f53\u3002\u66f4\u6539\u7acb\u5373\u751f\u6548\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:265
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:110
+#, java-format
+msgid "{{n}} min"
+msgstr "{{n}} \u5206\u949f"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:266
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:111
+#, java-format
+msgid "{{n}} hour"
+msgstr "{{n}} \u5c0f\u65f6"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:267
+#: src\main\kotlin\scooper\ui\Settings.kt:268
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:112
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:113
+#, java-format
+msgid "{{n}} hours"
+msgstr "{{n}} \u5c0f\u65f6"
+
+#: src\main\kotlin\scooper\data\Config.kt:35
+#: src\main\kotlin\scooper\ui\Settings.kt:258
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:117
+msgid "Auto"
+msgstr "\u81ea\u52a8"
+
+#: src\main\kotlin\scooper\data\Config.kt:36
+#: src\main\kotlin\scooper\ui\Settings.kt:259
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:118
+msgid "Light"
+msgstr "\u6d45\u8272"
+
+#: src\main\kotlin\scooper\data\Config.kt:37
+#: src\main\kotlin\scooper\ui\Settings.kt:260
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:119
+msgid "Dark"
+msgstr "\u6df1\u8272"
+
+#: src\main\kotlin\scooper\data\Config.kt:45
+#: src\main\kotlin\scooper\ui\Settings.kt:265
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:122
+msgid "List"
+msgstr "\u5217\u8868"
+
+#: src\main\kotlin\scooper\data\Config.kt:46
+#: src\main\kotlin\scooper\ui\Settings.kt:266
+#: src\main\kotlin\scooper\viewmodels\SettingsViewModel.kt:123
+msgid "Grid"
+msgstr "\u7f51\u683c"
+
+#: src\main\kotlin\scooper\ui\components\PaginationBar.kt:87
+msgid "First"
+msgstr "\u9996\u9875"
+
+#: src\main\kotlin\scooper\ui\components\PaginationBar.kt:98
+msgid "Prev"
+msgstr "\u4e0a\u4e00\u9875"
+
+#: src\main\kotlin\scooper\ui\components\PaginationBar.kt:151
+msgid "Next"
+msgstr "\u4e0b\u4e00\u9875"
+
+#: src\main\kotlin\scooper\ui\components\PaginationBar.kt:160
+msgid "Last"
+msgstr "\u672b\u9875"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:24
+#, java-format
+msgid "{{name}} has been installed."
+msgstr "{{name}} \u5df2\u5b89\u88c5\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:25
+#, java-format
+msgid "Failed to install {{name}}."
+msgstr "\u5b89\u88c5 {{name}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:27
+#, java-format
+msgid "{{name}} has been uninstalled."
+msgstr "{{name}} \u5df2\u5378\u8f7d\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:28
+#, java-format
+msgid "Failed to uninstall {{name}}."
+msgstr "\u5378\u8f7d {{name}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:30
+#, java-format
+msgid "{{name}} has been updated."
+msgstr "{{name}} \u5df2\u66f4\u65b0\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:31
+#, java-format
+msgid "Failed to update {{name}}."
+msgstr "\u66f4\u65b0 {{name}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:33
+#, java-format
+msgid "{{name}} has been downloaded."
+msgstr "{{name}} \u5df2\u4e0b\u8f7d\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:34
+#, java-format
+msgid "Failed to download {{name}}."
+msgstr "\u4e0b\u8f7d {{name}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:36
+#, java-format
+msgid "{{name}} has been removed."
+msgstr "{{name}} \u5df2\u79fb\u9664\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\SideEffect.kt:37
+#, java-format
+msgid "Failed to remove bucket {{name}}."
+msgstr "\u79fb\u9664\u4ed3\u5e93 {{name}} \u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\ui\components\DetailComponents.kt:63
+msgid "Unknown"
+msgstr "\u672a\u77e5"
+
+#: src\main\kotlin\scooper\ui\components\DetailComponents.kt:103
+msgid "pre-release"
+msgstr "\u9884\u53d1\u5e03"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:35
+msgid "Focus Search"
+msgstr "\u805a\u7126\u641c\u7d22"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:36
+msgid "Refresh Scoop"
+msgstr "\u5237\u65b0 Scoop"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:37
+msgid "Reload Local Apps"
+msgstr "\u91cd\u65b0\u52a0\u8f7d\u672c\u5730\u5e94\u7528"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:38
+msgid "Navigate to Discover"
+msgstr "\u524d\u5f80\u53d1\u73b0"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:39
+msgid "Navigate to Installed"
+msgstr "\u524d\u5f80\u5df2\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:40
+msgid "Navigate to Buckets"
+msgstr "\u524d\u5f80\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:41
+msgid "Navigate to Cleanup"
+msgstr "\u524d\u5f80\u6e05\u7406"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:43
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:818
+msgid "Open Settings"
+msgstr "\u6253\u5f00\u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:44
+msgid "View Logs / Output"
+msgstr "\u67e5\u770b\u65e5\u5fd7 / \u8f93\u51fa"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:42
+msgid "Go Back"
+msgstr "\u8fd4\u56de"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:379
+msgid "No matches found."
+msgstr "\u672a\u627e\u5230\u5339\u914d\u9879\u3002"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:552
+msgctxt "status"
+msgid "Installed"
+msgstr "\u5df2\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:79
+#: src\main\kotlin\scooper\ui\Sidebar.kt:184
+#: src\main\kotlin\scooper\ui\Sidebar.kt:193
+msgctxt "navigation"
+msgid "Installed"
+msgstr "\u5df2\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\ui\Search.kt:160
+msgid "Search packages... (supports OR, -exclude)"
+msgstr "\u641c\u7d22\u8f6f\u4ef6\u5305...\uff08\u652f\u6301 OR \u548c -exclude \u6392\u9664\uff09"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:218
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:223
+msgid "Chat with AI"
+msgstr "\u4e0e AI \u5bf9\u8bdd"
+
+#: src\main\kotlin\scooper\ui\Route.kt:22
+msgid "AI"
+msgstr "AI"
+
+#: src\main\kotlin\scooper\ui\Shortcuts.kt:42
+msgid "Navigate to Create"
+msgstr "\u524d\u5f80\u521b\u5efa"
+
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:89
+msgid "Hide"
+msgstr "\u9690\u85cf"
+
+#: src\main\kotlin\scooper\ui\components\SettingComponents.kt:89
+msgid "Show"
+msgstr "\u663e\u793a"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:458
+msgid "No manifest to fix"
+msgstr "\u6ca1\u6709\u53ef\u4fee\u590d\u7684\u6e05\u5355"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:459
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:829
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:867
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:882
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:988
+msgid "Another operation is running"
+msgstr "\u53e6\u4e00\u4e2a\u64cd\u4f5c\u6b63\u5728\u6267\u884c"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1150
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1176
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1493
+#, java-format
+msgid "Installed {{name}}"
+msgstr "{{name}} \u5df2\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1527
+#, java-format
+msgid "Installed {{name}} without saving it to a bucket"
+msgstr "{{name}} \u5df2\u5b89\u88c5\uff0c\u672a\u4fdd\u5b58\u5230\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:324
+#, java-format
+msgid "Failed after {{time}}"
+msgstr "\u8017\u65f6 {{time}} \u540e\u5931\u8d25"
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:328
+msgid "Working..."
+msgstr "\u6267\u884c\u4e2d..."
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:331
+#, java-format
+msgid "Worked for {{time}}"
+msgstr "\u8017\u65f6 {{time}}"
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:336
+msgid "no tool calls"
+msgstr "\u65e0\u5de5\u5177\u8c03\u7528"
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:581
+msgid "Reinstall"
+msgstr "\u91cd\u65b0\u5b89\u88c5"
+
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:104
+msgid "API key is empty. Fill it in Settings > AI."
+msgstr "API \u5bc6\u94a5\u4e3a\u7a7a\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u586b\u5199\u3002"
+
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:114
+#, java-format
+msgid "Base URL is required for provider '{{provider}}'. Fill it in Settings > AI."
+msgstr "\u63d0\u4f9b\u5546 {{provider}} \u9700\u8981\u586b\u5199 Base URL\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u586b\u5199\u3002"
+
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:217
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:242
+#, java-format
+msgid "Endpoint reachable; {{count}} model(s) listed."
+msgstr "\u7aef\u70b9\u53ef\u8fbe\uff1b\u5df2\u5217\u51fa {{count}} \u4e2a\u6a21\u578b\u3002"
+
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:268
+msgid "No models listing; chat completions reachable."
+msgstr "\u65e0\u6a21\u578b\u5217\u8868\u63a5\u53e3\uff1bchat completions \u53ef\u8fbe\u3002"
+
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:314
+msgid "No models listing; messages endpoint reachable."
+msgstr "\u65e0\u6a21\u578b\u5217\u8868\u63a5\u53e3\uff1bmessages \u7aef\u70b9\u53ef\u8fbe\u3002"
+
+#: src\main\kotlin\scooper\service\AiConnectionTester.kt:356
+msgid "No models listing; chat endpoint reachable."
+msgstr "\u65e0\u6a21\u578b\u5217\u8868\u63a5\u53e3\uff1bchat \u7aef\u70b9\u53ef\u8fbe\u3002"
+
+#: src\main\kotlin\scooper\service\AiSettingsStore.kt:29
+#, java-format
+msgid "API key is missing. Fill it in Settings > AI, or set {{env}} environment variable."
+msgstr "\u7f3a\u5c11 API \u5bc6\u94a5\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u586b\u5199\uff0c\u6216\u8bbe\u7f6e {{env}} \u73af\u5883\u53d8\u91cf\u3002"
+
+#: src\main\kotlin\scooper\service\AiSettingsStore.kt:35
+#, java-format
+msgid "Base URL is required for {{provider}}. Fill it in Settings > AI, or set SCOOP_AI_BASE_URL environment variable."
+msgstr "{{provider}} \u9700\u8981\u586b\u5199 Base URL\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u586b\u5199\uff0c\u6216\u8bbe\u7f6e SCOOP_AI_BASE_URL \u73af\u5883\u53d8\u91cf\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:594
+msgid "AI Settings"
+msgstr "AI \u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:595
+msgid "Configure the LLM used by Create to generate Scoop manifests."
+msgstr "\u914d\u7f6e Create \u7528\u4e8e\u751f\u6210 Scoop manifest \u7684 LLM\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:600
+msgid "Provider"
+msgstr "\u63d0\u4f9b\u5546"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:616
+msgid "API Key"
+msgstr "API \u5bc6\u94a5"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:626
+msgid "Base URL"
+msgstr "Base URL"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:634
+msgid "Model"
+msgstr "\u6a21\u578b"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:681
+msgid "Test connection"
+msgstr "\u6d4b\u8bd5\u8fde\u63a5"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:687
+msgctxt "settings"
+msgid "Test"
+msgstr "\u6d4b\u8bd5"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:704
+msgid "GitHub Token"
+msgstr "GitHub \u4ee4\u724c"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:705
+msgid "Optional. Raises GitHub API rate limits when researching releases."
+msgstr "\u53ef\u9009\u3002\u67e5\u8be2\u53d1\u5e03\u7248\u672c\u65f6\u53ef\u63d0\u9ad8 GitHub API \u901f\u7387\u9650\u5236\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:712
+msgid "Download packages without asking"
+msgstr "\u4e0b\u8f7d\u8f6f\u4ef6\u5305\u524d\u4e0d\u518d\u8be2\u95ee"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:713
+msgid "Skip the download confirmation prompt during generation."
+msgstr "\u751f\u6210\u8fc7\u7a0b\u4e2d\u8df3\u8fc7\u4e0b\u8f7d\u786e\u8ba4\u63d0\u793a\u3002"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:743
+msgid "chat completions reachable"
+msgstr "chat completions \u53ef\u8fbe"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:744
+#, java-format
+msgid "{{count}} model, current model available"
+msgid_plural "{{count}} models, current model available"
+msgstr[0] "{{count}} \u4e2a\u6a21\u578b\uff0c\u5f53\u524d\u6a21\u578b\u53ef\u7528"
+msgstr[1] "{{count}} \u4e2a\u6a21\u578b\uff0c\u5f53\u524d\u6a21\u578b\u53ef\u7528"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:750
+#, java-format
+msgid "{{count}} model, current model NOT in list"
+msgid_plural "{{count}} models, current model NOT in list"
+msgstr[0] "{{count}} \u4e2a\u6a21\u578b\uff0c\u5f53\u524d\u6a21\u578b\u4e0d\u5728\u5217\u8868\u4e2d"
+msgstr[1] "{{count}} \u4e2a\u6a21\u578b\uff0c\u5f53\u524d\u6a21\u578b\u4e0d\u5728\u5217\u8868\u4e2d"
+
+#: src\main\kotlin\scooper\ui\Settings.kt:757
+#, java-format
+msgid "OK - {{models}}, {{ms}}ms, {{endpoint}}"
+msgstr "OK - {{models}}\uff0c{{ms}}ms\uff0c{{endpoint}}"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:544
+#, java-format
+msgid "{{count}} model available"
+msgid_plural "{{count}} models available"
+msgstr[0] "{{count}} \u4e2a\u6a21\u578b\u53ef\u7528"
+msgstr[1] "{{count}} \u4e2a\u6a21\u578b\u53ef\u7528"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:546
+#, java-format
+msgid "{{shown}} of {{total}} models"
+msgstr "{{shown}} / {{total}} \u4e2a\u6a21\u578b"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:638
+msgid "Search or type model..."
+msgstr "\u641c\u7d22\u6216\u8f93\u5165\u6a21\u578b..."
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:748
+msgid "Refresh models"
+msgstr "\u5237\u65b0\u6a21\u578b"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:789
+msgid "Fetching models..."
+msgstr "\u6b63\u5728\u83b7\u53d6\u6a21\u578b..."
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:827
+msgid "No remote models found"
+msgstr "\u672a\u627e\u5230\u8fdc\u7a0b\u6a21\u578b"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:831
+msgid "Configure Base URL in Settings > AI, or type above."
+msgstr "\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u914d\u7f6e Base URL\uff0c\u6216\u5728\u4e0a\u65b9\u76f4\u63a5\u8f93\u5165\u3002"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:842
+msgid "No matching models in list"
+msgstr "\u5217\u8868\u4e2d\u6ca1\u6709\u5339\u914d\u7684\u6a21\u578b"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:945
+#, java-format
+msgid "Use \"{{query}}\""
+msgstr "\u4f7f\u7528 \"{{query}}\""
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:1000
+msgid "Selected"
+msgstr "\u5df2\u9009\u4e2d"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:1092
+msgid "Dropdown"
+msgstr "\u4e0b\u62c9\u5217\u8868"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:1154
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:1202
+msgid "Select model"
+msgstr "\u9009\u62e9\u6a21\u578b"
+
+#: src\main\kotlin\scooper\ui\components\ExposedDropdownMenu.kt:814
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:822
+msgid "Retry"
+msgstr "\u91cd\u8bd5"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:485
+msgid "AI is not configured. Configure it in Settings > AI, or set SCOOP_AI_API_KEY / SCOOP_AI_BASE_URL environment variables."
+msgstr "AI \u672a\u914d\u7f6e\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u914d\u7f6e\uff0c\u6216\u8bbe\u7f6e SCOOP_AI_API_KEY / SCOOP_AI_BASE_URL \u73af\u5883\u53d8\u91cf\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:494
+msgid "Go to AI Settings"
+msgstr "\u524d\u5f80 AI \u8bbe\u7f6e"
+
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:46
+msgid "LLM provider used to generate Scoop manifests."
+msgstr "\u7528\u4e8e\u751f\u6210 Scoop manifest \u7684 LLM \u63d0\u4f9b\u5546\u3002"
+
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:48
+msgid "Stored locally. Never written to logs or toast messages."
+msgstr "\u4ec5\u4fdd\u5b58\u5728\u672c\u5730\u3002\u7edd\u4e0d\u5199\u5165\u65e5\u5fd7\u6216\u63d0\u793a\u6d88\u606f\u3002"
+
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:50
+#, java-format
+msgid "Stored locally. Leave empty to fall back to the {{env}} environment variable."
+msgstr "\u4ec5\u4fdd\u5b58\u5728\u672c\u5730\u3002\u7559\u7a7a\u65f6\u56de\u9000\u5230 {{env}} \u73af\u5883\u53d8\u91cf\u3002"
+
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:52
+msgid "Required for openai-compatible. The client appends /v1/chat/completions."
+msgstr "openai-compatible \u5fc5\u586b\u3002\u5ba2\u6237\u7aef\u4f1a\u81ea\u52a8\u8ffd\u52a0 /v1/chat/completions\u3002"
+
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:59
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:65
+msgid "Search fetched models or type an id manually."
+msgstr "\u641c\u7d22\u5df2\u83b7\u53d6\u7684\u6a21\u578b\uff0c\u6216\u624b\u52a8\u8f93\u5165\u6a21\u578b id\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:261
+msgid "Model capability issue"
+msgstr "\u6a21\u578b\u80fd\u529b\u95ee\u9898"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:284
+msgid "The model does not support function calling (tool_calls). Please switch to a tool-capable model (e.g. deepseek-chat, gpt-4o, claude) in Settings > AI."
+msgstr "\u6a21\u578b\u4e0d\u652f\u6301\u51fd\u6570\u8c03\u7528\uff08tool_calls\uff09\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u6539\u7528\u652f\u6301\u5de5\u5177\u8c03\u7528\u7684\u6a21\u578b\uff08\u5982 deepseek-chat\u3001gpt-4o\u3001claude\uff09\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:262
+msgid "Model does not accept images"
+msgstr "\u6a21\u578b\u4e0d\u652f\u6301\u56fe\u7247\u8f93\u5165"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:287
+msgid "The current model cannot process image input. Switch to a multimodal model (e.g. gpt-4o, claude, gemini) in Settings > AI, or send the request without images."
+msgstr "\u5f53\u524d\u6a21\u578b\u65e0\u6cd5\u5904\u7406\u56fe\u7247\u8f93\u5165\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u6539\u7528\u591a\u6a21\u6001\u6a21\u578b\uff08\u5982 gpt-4o\u3001claude\u3001gemini\uff09\uff0c\u6216\u4e0d\u5e26\u56fe\u7247\u91cd\u65b0\u53d1\u9001\u8bf7\u6c42\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:263
+msgid "Authentication failed"
+msgstr "\u8ba4\u8bc1\u5931\u8d25"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:290
+msgid "Your API key may be invalid or expired. Check it in Settings > AI."
+msgstr "API \u5bc6\u94a5\u53ef\u80fd\u65e0\u6548\u6216\u5df2\u8fc7\u671f\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u68c0\u67e5\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:264
+msgid "Model not found"
+msgstr "\u672a\u627e\u5230\u6a21\u578b"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:291
+msgid "The configured model was not found on this provider. Check the model name in Settings > AI."
+msgstr "\u6b64\u63d0\u4f9b\u5546\u4e0a\u672a\u627e\u5230\u6240\u914d\u7f6e\u7684\u6a21\u578b\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u68c0\u67e5\u6a21\u578b\u540d\u79f0\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:265
+msgid "Resource not found (404)"
+msgstr "\u8d44\u6e90\u672a\u627e\u5230\uff08404\uff09"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:292
+msgid "The server returned 404. Check your base URL in Settings > AI."
+msgstr "\u670d\u52a1\u5668\u8fd4\u56de 404\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u68c0\u67e5 Base URL\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:266
+msgid "Bad request (400)"
+msgstr "\u9519\u8bef\u7684\u8bf7\u6c42\uff08400\uff09"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:293
+msgid "The AI endpoint returned 400 Bad Request. Check your model and parameters in Settings > AI."
+msgstr "AI \u7aef\u70b9\u8fd4\u56de 400 Bad Request\u3002\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u68c0\u67e5\u6a21\u578b\u548c\u53c2\u6570\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:267
+msgid "Rate limit exceeded"
+msgstr "\u8d85\u51fa\u901f\u7387\u9650\u5236"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:294
+msgid "The provider rate-limited the request. Wait a moment and retry, or switch to another model."
+msgstr "\u63d0\u4f9b\u5546\u5bf9\u8bf7\u6c42\u8fdb\u884c\u4e86\u9650\u6d41\u3002\u8bf7\u7a0d\u5019\u91cd\u8bd5\uff0c\u6216\u6539\u7528\u5176\u4ed6\u6a21\u578b\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:268
+msgid "Server error"
+msgstr "\u670d\u52a1\u5668\u9519\u8bef"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:295
+msgid "The provider returned a temporary server error. This is usually transient; retry later."
+msgstr "\u63d0\u4f9b\u5546\u8fd4\u56de\u4e86\u4e34\u65f6\u6027\u7684\u670d\u52a1\u5668\u9519\u8bef\u3002\u901a\u5e38\u7a0d\u540e\u91cd\u8bd5\u5373\u53ef\u6062\u590d\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:269
+msgid "Cannot resolve host"
+msgstr "\u65e0\u6cd5\u89e3\u6790\u4e3b\u673a"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:296
+msgid "The AI endpoint host could not be resolved. Check your network connection and the base URL in Settings > AI."
+msgstr "\u65e0\u6cd5\u89e3\u6790 AI \u7aef\u70b9\u4e3b\u673a\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u4ee5\u53ca \u8bbe\u7f6e > AI \u4e2d\u7684 Base URL\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:270
+msgid "Request timed out"
+msgstr "\u8bf7\u6c42\u8d85\u65f6"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:297
+msgid "The request timed out. Check your network connection and retry."
+msgstr "\u8bf7\u6c42\u8d85\u65f6\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u540e\u91cd\u8bd5\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:271
+msgid "Connection refused"
+msgstr "\u8fde\u63a5\u88ab\u62d2\u7edd"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:298
+msgid "The connection to the AI endpoint was refused. Check that the server is running and the base URL is correct in Settings > AI."
+msgstr "\u5230 AI \u7aef\u70b9\u7684\u8fde\u63a5\u88ab\u62d2\u7edd\u3002\u8bf7\u786e\u8ba4\u670d\u52a1\u5668\u6b63\u5728\u8fd0\u884c\uff0c\u4ee5\u53ca \u8bbe\u7f6e > AI \u4e2d\u7684 Base URL \u662f\u5426\u6b63\u786e\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:272
+msgid "Configuration error"
+msgstr "\u914d\u7f6e\u9519\u8bef"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:299
+msgid "Check your AI configuration in Settings > AI (base URL / model / provider)."
+msgstr "\u8bf7\u5728 \u8bbe\u7f6e > AI \u4e2d\u68c0\u67e5 AI \u914d\u7f6e\uff08Base URL / \u6a21\u578b / \u63d0\u4f9b\u5546\uff09\u3002"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:273
+msgid "Generation failed"
+msgstr "\u751f\u6210\u5931\u8d25"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:300
+msgid "An unexpected error occurred during generation."
+msgstr "\u751f\u6210\u8fc7\u7a0b\u4e2d\u53d1\u751f\u610f\u5916\u9519\u8bef\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:78
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:361
+msgid "Type something."
+msgstr "\u8bf7\u8f93\u5165\u5185\u5bb9\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:131
+msgid "Download Confirmation"
+msgstr "\u4e0b\u8f7d\u786e\u8ba4"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:131
+msgid "AI Questionnaire"
+msgstr "AI \u95ee\u5377"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:151
+#, java-format
+msgid "Q{{index}}"
+msgstr "\u7b2c {{index}} \u9898"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:213
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:417
+msgid "Submit"
+msgstr "\u63d0\u4ea4"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:232
+msgid "Ready to submit answers:"
+msgstr "\u7b54\u6848\u5df2\u5c31\u7eea\uff0c\u53ef\u63d0\u4ea4\uff1a"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:250
+msgid "Not selected (Auto)"
+msgstr "\u672a\u9009\u62e9\uff08\u81ea\u52a8\uff09"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:426
+msgid "Write a custom answer or instruction"
+msgstr "\u7f16\u5199\u81ea\u5b9a\u4e49\u7b54\u6848\u6216\u6307\u4ee4"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:394
+msgid "Type your response here..."
+msgstr "\u5728\u6b64\u8f93\u5165\u4f60\u7684\u56de\u7b54..."
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:458
+msgid "No options provided. Type your answer in the composer below."
+msgstr "\u672a\u63d0\u4f9b\u9009\u9879\u3002\u8bf7\u5728\u4e0b\u65b9\u8f93\u5165\u6846\u4e2d\u8f93\u5165\u4f60\u7684\u56de\u7b54\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:751
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:756
+msgid "Details"
+msgstr "\u8be6\u60c5"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:756
+msgid "Hide details"
+msgstr "\u9690\u85cf\u8be6\u60c5"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:819
+msgid "Restart"
+msgstr "\u91cd\u65b0\u5f00\u59cb"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:820
+msgid "Retry from analyze"
+msgstr "\u4ece analyze \u9636\u6bb5\u91cd\u8bd5"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:821
+msgid "Retry from generate"
+msgstr "\u4ece generate \u9636\u6bb5\u91cd\u8bd5"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:281
+msgid "Submit All"
+msgstr "\u5168\u90e8\u63d0\u4ea4"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:224
+msgid "Select image"
+msgstr "\u9009\u62e9\u56fe\u7247"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:228
+msgid "Image files (PNG, JPEG)"
+msgstr "\u56fe\u7247\u6587\u4ef6\uff08PNG\u3001JPEG\uff09"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:252
+msgid "Attach image (paste also works: Ctrl+V)"
+msgstr "\u9644\u52a0\u56fe\u7247\uff08\u4e5f\u53ef\u76f4\u63a5\u7c98\u8d34\uff1aCtrl+V\uff09"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:264
+msgid "Attach image"
+msgstr "\u9644\u52a0\u56fe\u7247"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:592
+msgid "Type your answer..."
+msgstr "\u8f93\u5165\u4f60\u7684\u56de\u7b54..."
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:594
+msgid "Ask AI to modify this manifest (e.g. remove notes, add shortcuts)..."
+msgstr "\u8ba9 AI \u4fee\u6539\u6b64\u6e05\u5355\uff08\u5982\u79fb\u9664\u5907\u6ce8\u3001\u6dfb\u52a0\u5feb\u6377\u65b9\u5f0f\uff09..."
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:595
+msgid "Ask anything, paste a GitHub URL, or reference @bucket/app"
+msgstr "\u8f93\u5165\u4efb\u4f55\u95ee\u9898\u3001\u7c98\u8d34 GitHub \u94fe\u63a5\uff0c\u6216\u5f15\u7528 @bucket/app"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:691
+msgid "Send"
+msgstr "\u53d1\u9001"
+
+#: src\main\kotlin\scooper\ui\create\CreateExecution.kt:280
+msgid "Toggle execution details"
+msgstr "\u5207\u6362\u6267\u884c\u8be6\u60c5"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:171
+msgid "Manifest Preview"
+msgstr "\u6e05\u5355\u9884\u89c8"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:185
+msgid "Updating"
+msgstr "\u66f4\u65b0\u4e2d"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:186
+msgid "Installing"
+msgstr "\u5b89\u88c5\u4e2d"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:187
+msgid "Notice"
+msgstr "\u63d0\u793a"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:188
+msgid "Issues"
+msgstr "\u95ee\u9898"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:189
+msgid "Ready"
+msgstr "\u5c31\u7eea"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:205
+#, java-format
+msgid "suggested: {{name}}"
+msgstr "\u5efa\u8bae\uff1a{{name}}"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:228
+msgid "Revisions:"
+msgstr "\u4fee\u8ba2\u7248\u672c\uff1a"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:276
+msgid "View Code"
+msgstr "\u67e5\u770b\u4ee3\u7801"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:276
+msgid "View Diff"
+msgstr "\u67e5\u770b\u5dee\u5f02"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:446
+msgid "Notice: Name conflict detected:"
+msgstr "\u63d0\u793a\uff1a\u68c0\u6d4b\u5230\u540d\u79f0\u51b2\u7a81\uff1a"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:448
+msgid "Generation finished with issues:"
+msgstr "\u751f\u6210\u5b8c\u6210\uff0c\u4f46\u5b58\u5728\u4ee5\u4e0b\u95ee\u9898\uff1a"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:483
+msgid "Manifest is valid JSON; choose a different name when saving to a bucket."
+msgstr "\u6e05\u5355\u662f\u6709\u6548\u7684 JSON\uff1b\u4fdd\u5b58\u5230\u4ed3\u5e93\u65f6\u8bf7\u6362\u4e00\u4e2a\u540d\u79f0\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:485
+msgid "Manifest is valid JSON; you may still test / install it."
+msgstr "\u6e05\u5355\u662f\u6709\u6548\u7684 JSON\uff1b\u4ecd\u53ef\u6d4b\u8bd5 / \u5b89\u88c5\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:558
+msgid "Save to Bucket"
+msgstr "\u4fdd\u5b58\u5230\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:597
+msgid "Revert to this version"
+msgstr "\u8fd8\u539f\u5230\u6b64\u7248\u672c"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:673
+#, java-format
+msgid "Saved {{app}}.json to bucket \"{{bucket}}\" (overwritten)"
+msgstr "\u5df2\u4fdd\u5b58 {{app}}.json \u5230\u4ed3\u5e93 \"{{bucket}}\"\uff08\u5df2\u8986\u76d6\uff09"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:679
+#, java-format
+msgid "Saved {{app}}.json to bucket \"{{bucket}}\""
+msgstr "\u5df2\u4fdd\u5b58 {{app}}.json \u5230\u4ed3\u5e93 \"{{bucket}}\""
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:713
+msgid "Indexed for Discover and committed to Git. The app is searchable now."
+msgstr "\u5df2\u7d22\u5f15\u5230\u53d1\u73b0\u9875\u5e76\u63d0\u4ea4\u5230 Git\u3002\u73b0\u5728\u53ef\u4ee5\u641c\u7d22\u8be5\u5e94\u7528\u4e86\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:715
+msgid "Indexed for Discover. The app is searchable now."
+msgstr "\u5df2\u7d22\u5f15\u5230\u53d1\u73b0\u9875\u3002\u73b0\u5728\u53ef\u4ee5\u641c\u7d22\u8be5\u5e94\u7528\u4e86\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:717
+msgid "Committed to Git, but Discover indexing failed."
+msgstr "\u5df2\u63d0\u4ea4\u5230 Git\uff0c\u4f46\u53d1\u73b0\u9875\u7d22\u5f15\u5931\u8d25\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:719
+msgid "File saved, but Discover indexing failed. The app may not appear in search until reindex."
+msgstr "\u6587\u4ef6\u5df2\u4fdd\u5b58\uff0c\u4f46\u53d1\u73b0\u9875\u7d22\u5f15\u5931\u8d25\u3002\u91cd\u65b0\u5efa\u7acb\u7d22\u5f15\u524d\u8be5\u5e94\u7528\u53ef\u80fd\u65e0\u6cd5\u5728\u641c\u7d22\u4e2d\u51fa\u73b0\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:751
+msgid "This bucket is a Git repository. Commit to keep the change in history:"
+msgstr "\u6b64\u4ed3\u5e93\u662f Git \u4ed3\u5e93\u3002\u63d0\u4ea4\u4ee5\u4fdd\u7559\u5386\u53f2\u8bb0\u5f55\uff1a"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:767
+msgid "Open in Discover"
+msgstr "\u5728\u53d1\u73b0\u9875\u4e2d\u6253\u5f00"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:774
+msgid "Done"
+msgstr "\u5b8c\u6210"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:209
+msgid "File exists. Overwrite?"
+msgstr "\u6587\u4ef6\u5df2\u5b58\u5728\u3002\u662f\u5426\u8986\u76d6\uff1f"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:210
+msgid "Overwrite Manifest"
+msgstr "\u8986\u76d6\u6e05\u5355"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:211
+msgid "Overwrite"
+msgstr "\u8986\u76d6"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:251
+msgid "App name"
+msgstr "\u5e94\u7528\u540d\u79f0"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:261
+msgid "e.g. ripgrep"
+msgstr "\u4f8b\u5982 ripgrep"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:275
+msgid "Letters, digits, '.', '_' and '-' only."
+msgstr "\u4ec5\u5141\u8bb8\u5b57\u6bcd\u3001\u6570\u5b57\u3001'.'\u3001'_' \u548c '-'\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:289
+msgid "Bucket"
+msgstr "\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:307
+msgid "No buckets available"
+msgstr "\u6ca1\u6709\u53ef\u7528\u7684\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:334
+msgid "Commit to Git repository"
+msgstr "\u63d0\u4ea4\u5230 Git \u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:342
+msgid "Selected bucket is not a Git repository"
+msgstr "\u6240\u9009\u4ed3\u5e93\u4e0d\u662f Git \u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\ui\Sidebar.kt:235
+#: src\main\kotlin\scooper\ui\Sidebar.kt:240
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:394
+msgid "Create"
+msgstr "\u521b\u5efa"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:403
+msgid "Generate Scoop manifest with AI from a GitHub URL"
+msgstr "\u7528 AI \u4ece GitHub \u94fe\u63a5\u751f\u6210 Scoop \u6e05\u5355"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:578
+msgid "Create a Scoop manifest with AI"
+msgstr "\u7528 AI \u521b\u5efa Scoop \u6e05\u5355"
+
+#: src\main\kotlin\scooper\ui\AppDetailPanel.kt:203
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:580
+#, java-format
+msgid "Chat about {{ref}}"
+msgstr "\u4e0e AI \u8ba8\u8bba {{ref}}"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:373
+msgid "Save"
+msgstr "\u4fdd\u5b58"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:427
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:433
+msgid "New Session"
+msgstr "\u65b0\u4f1a\u8bdd"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:205
+#, java-format
+msgid "Updated existing manifest at {{bucket}}/{{app}}"
+msgstr "\u5df2\u66f4\u65b0 {{bucket}}/{{app}} \u5904\u7684\u73b0\u6709\u6e05\u5355"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:872
+msgid "Nothing to retry"
+msgstr "\u6ca1\u6709\u53ef\u91cd\u8bd5\u7684\u5185\u5bb9"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:956
+msgid "Cancelled"
+msgstr "\u5df2\u53d6\u6d88"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:960
+msgid "Manifest copied to clipboard"
+msgstr "\u6e05\u5355\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1028
+msgid "Save the manifest to a bucket first"
+msgstr "\u8bf7\u5148\u5c06\u6e05\u5355\u4fdd\u5b58\u5230\u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1286
+msgid "No Scoop buckets found"
+msgstr "\u672a\u627e\u5230 Scoop \u4ed3\u5e93"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1386
+msgid "App name may only contain letters, digits, '.', '_' and '-'"
+msgstr "\u5e94\u7528\u540d\u79f0\u53ea\u80fd\u5305\u542b\u5b57\u6bcd\u3001\u6570\u5b57\u3001'.'\u3001'_' \u548c '-'"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2276
+#, java-format
+msgid "Reverted to revision #{{n}}"
+msgstr "\u5df2\u8fd8\u539f\u5230\u4fee\u8ba2\u7248\u672c #{{n}}"
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:395
+#, java-format
+msgid "{{input}} in · {{output}} out tokens"
+msgstr "\u8f93\u5165 {{input}} \u00b7 \u8f93\u51fa {{output}} tokens"
+
+#: src\main\kotlin\scooper\ui\AiProviderForm.kt:64
+#, java-format
+msgid "Defaults to {{model}}."
+msgstr "\u9ed8\u8ba4\u4f7f\u7528 {{model}}\u3002"
+
+#: src\main\kotlin\scooper\ui\create\CreateChat.kt:670
+msgid "Sent image"
+msgstr "\u5df2\u53d1\u9001\u7684\u56fe\u7247"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:125
+msgid "Attached image"
+msgstr "\u5df2\u9644\u52a0\u7684\u56fe\u7247"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:141
+msgid "Remove image"
+msgstr "\u79fb\u9664\u56fe\u7247"
+
+#: src\main\kotlin\scooper\ui\create\CreateComposer.kt:178
+msgid "Image preview"
+msgstr "\u56fe\u7247\u9884\u89c8"
+
+#: src\main\kotlin\scooper\ui\create\CreatePreview.kt:703
+msgid "Dismiss"
+msgstr "\u5173\u95ed"
+
+#: src\main\kotlin\scooper\ui\create\CreateTabBar.kt:148
+msgid "Close tab"
+msgstr "\u5173\u95ed\u6807\u7b7e\u9875"
+
+#: src\main\kotlin\scooper\viewmodels\ExecutionModels.kt:338
+#, java-format
+msgid "{{count}} tool call"
+msgid_plural "{{count}} tool calls"
+msgstr[0] "{{count}} \u6b21\u5de5\u5177\u8c03\u7528"
+msgstr[1] "{{count}} \u6b21\u5de5\u5177\u8c03\u7528"
+
+#: src\main\kotlin\scooper\ui\create\CreateScreen.kt:197
+#, java-format
+msgid "Pre-filled from @{{bucket}}/{{name}} reference"
+msgstr "\u9884\u586b\u81ea @{{bucket}}/{{name}} \u53c2\u8003\u6e05\u5355"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:920
+msgid "Let AI decide"
+msgstr "\u8ba9 AI \u51b3\u5b9a"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:993
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1515
+msgid "No manifest to install"
+msgstr "\u6ca1\u6709\u53ef\u5b89\u88c5\u7684 manifest"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1012
+msgid "Deployment state changed, review the button and retry"
+msgstr "\u90e8\u7f72\u72b6\u6001\u5df2\u53d8\u5316\uff0c\u8bf7\u786e\u8ba4\u6309\u94ae\u540e\u91cd\u8bd5"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1116
+#, java-format
+msgid "Cannot reinstall {{name}}: {{issue}}"
+msgstr "\u65e0\u6cd5\u91cd\u65b0\u5b89\u88c5 {{name}}\uff1a{{issue}}"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1266
+msgid "Cannot determine the installed app name; cannot open it"
+msgstr "\u65e0\u6cd5\u786e\u5b9a\u5df2\u5b89\u88c5\u7684\u5e94\u7528\u540d\uff1b\u65e0\u6cd5\u6253\u5f00"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1282
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1360
+msgid "No manifest to save"
+msgstr "\u6ca1\u6709\u53ef\u4fdd\u5b58\u7684 manifest"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1391
+msgid "Please select a valid bucket"
+msgstr "\u8bf7\u9009\u62e9\u6709\u6548\u7684 bucket"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2077
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2083
+msgid "No Windows assets found"
+msgstr "\u672a\u627e\u5230 Windows \u8d44\u6e90"
+
+#: src\main\kotlin\scooper\ui\create\CreateTabBar.kt:107
+msgid "New Chat"
+msgstr "\u65b0\u5bf9\u8bdd"
+
+#: src\main\kotlin\scooper\service\AiErrorTranslator.kt:86
+msgid "(no error detail)"
+msgstr "\uff08\u65e0\u9519\u8bef\u8be6\u60c5\uff09"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:97
+#, java-format
+msgid "version: {{range}}"
+msgstr "\u7248\u672c\uff1a{{range}}"
+
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:99
+msgid "Manifest updated"
+msgstr "manifest \u5df2\u66f4\u65b0"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:268
+msgid "Assist finished with issues"
+msgstr "\u8f85\u52a9\u5b8c\u6210\uff0c\u4f46\u5b58\u5728\u95ee\u9898"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:268
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:154
+msgid "Continue the previous attempt from where it stopped."
+msgstr "\u4ece\u4e0a\u6b21\u4e2d\u65ad\u7684\u5730\u65b9\u7ee7\u7eed\u3002"
+
+msgid "Generation finished with issues"
+msgstr "\u751f\u6210\u5b8c\u6210\uff0c\u4f46\u5b58\u5728\u95ee\u9898"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:276
+msgid "Sorry, I could not produce an answer."
+msgstr "\u62b1\u6b49\uff0c\u65e0\u6cd5\u751f\u6210\u56de\u7b54\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:316
+#, java-format
+msgid "updated version ({{range}})"
+msgstr "\u66f4\u65b0\u7248\u672c\uff08{{range}}\uff09"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:324
+#, java-format
+msgid "Removed {{keys}}"
+msgstr "\u5df2\u79fb\u9664 {{keys}}"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:325
+#, java-format
+msgid "added {{keys}}"
+msgstr "\u5df2\u6dfb\u52a0 {{keys}}"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:326
+#, java-format
+msgid "updated {{keys}}"
+msgstr "\u5df2\u66f4\u65b0 {{keys}}"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:331
+msgid "Updated the manifest"
+msgstr "\u5df2\u66f4\u65b0 manifest"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:332
+msgid "No manifest changes were required"
+msgstr "manifest \u65e0\u9700\u66f4\u6539"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:334
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:407
+#: src\test\kotlin\scooper\viewmodels\TrWrappingTest.kt:143
+#: src\test\kotlin\scooper\viewmodels\TrWrappingTest.kt:143
+msgid "Validated and ready."
+msgstr "\u5df2\u9a8c\u8bc1\uff0c\u53ef\u4ee5\u4f7f\u7528\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:377
+msgid "portable zip"
+msgstr "\u4fbf\u643a\u5f0f zip"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:378
+msgid "portable 7z archive"
+msgstr "\u4fbf\u643a\u5f0f 7z \u538b\u7f29\u5305"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:379
+msgid "MSIX package"
+msgstr "MSIX \u5305"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:380
+msgid "MSI installer"
+msgstr "MSI \u5b89\u88c5\u7a0b\u5e8f"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:381
+msgid "installer"
+msgstr "\u5b89\u88c5\u7a0b\u5e8f"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:382
+msgid "portable"
+msgstr "\u4fbf\u643a\u7248"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:394
+#, java-format
+msgid "Generated manifest for {{name}} {{version}}"
+msgstr "\u5df2\u751f\u6210 {{name}} {{version}} \u7684 manifest"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:395
+#, java-format
+msgid "Generated manifest for {{name}}"
+msgstr "\u5df2\u751f\u6210 {{name}} \u7684 manifest"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:396
+#, java-format
+msgid "Generated manifest {{version}}"
+msgstr "\u5df2\u751f\u6210 manifest {{version}}"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:397
+msgid "Generated manifest"
+msgstr "\u5df2\u751f\u6210 manifest"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:401
+#, java-format
+msgid "{{n}} shortcut"
+msgstr "{{n}} \u4e2a\u5feb\u6377\u65b9\u5f0f"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:404
+#, java-format
+msgid "{{n}} persist entry"
+msgstr "{{n}} \u6761\u6301\u4e45\u5316\u6761\u76ee"
+
+#: src\main\kotlin\scooper\viewmodels\ChatTextDomain.kt:448
+msgid "Fix applied:"
+msgstr "\u5df2\u5e94\u7528\u4fee\u590d\uff1a"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:984
+msgid "Generation cancelled by user."
+msgstr "\u7528\u6237\u5df2\u53d6\u6d88\u751f\u6210\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1567
+#, java-format
+msgid "Installed {{name}} directly, without saving it to a bucket."
+msgstr "\u5df2\u76f4\u63a5\u5b89\u88c5 {{name}}\uff0c\u672a\u4fdd\u5b58\u5230 bucket\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1696
+msgid "Please inspect the attached screenshot(s) and update the manifest accordingly."
+msgstr "\u8bf7\u67e5\u770b\u9644\u5e26\u7684\u622a\u56fe\u5e76\u76f8\u5e94\u66f4\u65b0 manifest\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1700
+msgid "Please enter a GitHub repository URL (github.com/owner/repo)."
+msgstr "\u8bf7\u8f93\u5165 GitHub \u4ed3\u5e93 URL\uff08github.com/owner/repo\uff09\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2112
+msgid "No Windows assets found for this repository."
+msgstr "\u8be5\u4ed3\u5e93\u672a\u627e\u5230 Windows \u8d44\u6e90\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2141
+msgid "Manifest output is not valid JSON."
+msgstr "manifest \u8f93\u51fa\u4e0d\u662f\u6709\u6548\u7684 JSON\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2142
+msgid "Generation finished with unresolved issues."
+msgstr "\u751f\u6210\u5b8c\u6210\uff0c\u4f46\u5b58\u5728\u672a\u89e3\u51b3\u7684\u95ee\u9898\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2164
+#, java-format
+msgid "Done with notice: App name '{{name}}' conflicts with an existing local manifest. See card below."
+msgstr "\u5b8c\u6210\u4f46\u9700\u6ce8\u610f\uff1a\u5e94\u7528\u540d '{{name}}' \u4e0e\u73b0\u6709\u672c\u5730 manifest \u51b2\u7a81\u3002\u89c1\u4e0b\u65b9\u5361\u7247\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2168
+msgid "See card below for details."
+msgstr "\u8be6\u60c5\u89c1\u4e0b\u65b9\u5361\u7247\u3002"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2173
+#, java-format
+msgid "Manifest generated with name conflict: {{name}}"
+msgstr "\u5df2\u751f\u6210 manifest\uff0c\u5b58\u5728\u540d\u79f0\u51b2\u7a81\uff1a{{name}}"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2175
+#, java-format
+msgid "Manifest generated: {{name}}"
+msgstr "\u5df2\u751f\u6210 manifest\uff1a{{name}}"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:2206
+msgid "Generation cancelled."
+msgstr "\u751f\u6210\u5df2\u53d6\u6d88\u3002"
+
+
+#: src\main\kotlin\scooper\viewmodels\AskUserDomain.kt:22
+msgid "Download confirmed"
+msgstr "\u4e0b\u8f7d\u5df2\u786e\u8ba4"
+
+#: src\main\kotlin\scooper\viewmodels\AskUserDomain.kt:23
+msgid "Download skipped"
+msgstr "\u4e0b\u8f7d\u5df2\u8df3\u8fc7"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:377
+msgid "Fix JSON syntax"
+msgstr "\u4fee\u590d JSON \u8bed\u6cd5"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:378
+msgid "Fix name conflict"
+msgstr "\u89e3\u51b3\u540d\u79f0\u51b2\u7a81"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:379
+msgid "Fix persist paths"
+msgstr "\u4fee\u590d\u6301\u4e45\u5316\u8def\u5f84"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:380
+msgid "Fix license"
+msgstr "\u4fee\u590d\u8bb8\u53ef\u8bc1"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:381
+msgid "Fix extract_dir"
+msgstr "\u4fee\u590d extract_dir"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:382
+msgid "Improve description"
+msgstr "\u6539\u8fdb\u63cf\u8ff0"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:383
+msgid "Fix autoupdate/checkver"
+msgstr "\u4fee\u590d autoupdate/checkver"
+
+#: src\main\kotlin\scooper\viewmodels\CreateViewModel.kt:1013
+#, java-format
+msgid "⚡ Apply fix: {{label}}"
+msgstr "\u26a1 \u5e94\u7528\u4fee\u590d\uff1a{{label}}"
+
+msgid "The manifest contains invalid JSON syntax. Please correct the JSON formatting and ensure it is valid JSON."
+msgstr "\u6e05\u5355\u5305\u542b\u65e0\u6548\u7684 JSON \u8bed\u6cd5\u3002\u8bf7\u4fee\u6b63 JSON \u683c\u5f0f\uff0c\u786e\u4fdd\u5176\u4e3a\u6709\u6548\u7684 JSON\u3002"
+
+msgid "There is a naming conflict with an existing package. Please choose a new, unique package name by prefixing with the project or publisher name."
+msgstr "\u4e0e\u73b0\u6709\u5305\u5b58\u5728\u547d\u540d\u51b2\u7a81\u3002\u8bf7\u4ee5\u9879\u76ee\u540d\u6216\u53d1\u5e03\u8005\u540d\u4e3a\u524d\u7f00\uff0c\u9009\u62e9\u4e00\u4e2a\u65b0\u7684\u552f\u4e00\u5305\u540d\u3002"
+
+msgid "Ensure all persist paths are relative to $dir without ~, absolute paths, or environment variables. Remove any invalid persist paths."
+msgstr "\u786e\u4fdd\u6240\u6709 persist \u8def\u5f84\u76f8\u5bf9 $dir\uff0c\u4e0d\u8981\u4f7f\u7528 ~\u3001\u7edd\u5bf9\u8def\u5f84\u6216\u73af\u5883\u53d8\u91cf\u3002\u8bf7\u79fb\u9664\u65e0\u6548\u7684 persist \u8def\u5f84\u3002"
+
+msgid "Fix the license field to use a valid, explicit SPDX license identifier (e.g. GPL-3.0-only or MIT)."
+msgstr "\u4fee\u6b63 license \u5b57\u6bb5\uff0c\u4f7f\u7528\u6709\u6548\u7684\u663e\u5f0f SPDX \u8bb8\u53ef\u8bc1\u6807\u8bc6\u7b26\uff08\u5982 GPL-3.0-only \u6216 MIT\uff09\u3002"
+
+msgid "Fix extract_dir to only strip the top-level version directory, or remove extract_dir if handled by pre_install."
+msgstr "\u4fee\u6b63 extract_dir\uff0c\u4f7f\u5176\u53ea\u5265\u79bb\u9876\u5c42\u7684\u7248\u672c\u76ee\u5f55\uff1b\u82e5\u5df2\u7531 pre_install \u5904\u7406\u5219\u79fb\u9664 extract_dir\u3002"
+
+msgid "Make the description a concise, single-sentence definition of what the application does (under 100 characters, no marketing fluff)."
+msgstr "\u5c06\u63cf\u8ff0\u6539\u5199\u4e3a\u5e94\u7528\u529f\u80fd\u7684\u4e00\u53e5\u8bdd\u7b80\u6d01\u5b9a\u4e49\uff08100 \u5b57\u7b26\u4ee5\u5185\uff0c\u4e0d\u542b\u8425\u9500\u7528\u8bed\uff09\u3002"
+
+msgid "Fix autoupdate and checkver configuration to ensure correct $version placeholders and reliable regex matching."
+msgstr "\u4fee\u6b63 autoupdate \u548c checkver \u914d\u7f6e\uff0c\u786e\u4fdd $version \u5360\u4f4d\u7b26\u6b63\u786e\u4e14\u6b63\u5219\u5339\u914d\u53ef\u9760\u3002"
+
+#, java-format
+msgid "At most {{max}} images allowed, {{dropped}} dropped"
+msgstr "\u6700\u591a\u53ea\u80fd\u6dfb\u52a0 {{max}} \u5f20\u56fe\u7247\uff0c\u5df2\u5ffd\u7565 {{dropped}} \u5f20"
+
+msgid "Cannot determine the app name; save it to a bucket or enter an URL first"
+msgstr "\u65e0\u6cd5\u786e\u5b9a\u5e94\u7528\u540d\uff1b\u8bf7\u5148\u4fdd\u5b58\u5230\u4ed3\u5e93\u6216\u8f93\u5165 URL"
+
+msgid "AI settings saved"
+msgstr "AI \u8bbe\u7f6e\u5df2\u4fdd\u5b58"
+
+#: src\main\kotlin\scooper\ui\components\LinkContextMenu.kt:74
+msgid "Copy link"
+msgstr "\u590d\u5236\u94fe\u63a5"
