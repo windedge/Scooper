@@ -83,20 +83,13 @@ fun loadLocale(locale: Locale): Gettext {
             ?: error("Cannot find PO file for locale $locale at $resourcePath")
         // stream is closed by use() in both the success and the failure path
         stream.use { s ->
-            val catalog = s.bufferedReader().use { it.readText() }
-            Gettext.load(locale, decodePoEscapes(catalog).byteInputStream().source())
+            Gettext.load(locale, s.source())
         }
     } catch (e: Exception) {
         logger.warn("Failed to load PO file for locale $locale, keeping current language", e)
         Strings.current
     }
 }
-
-// Catalogs keep translation text as ASCII \uXXXX escapes; the PO parser does not decode them.
-private val UNICODE_ESCAPE = Regex("\\\\u([0-9a-fA-F]{4})")
-
-private fun decodePoEscapes(text: String): String =
-    UNICODE_ESCAPE.replace(text) { it.groupValues[1].toInt(16).toChar().toString() }
 
 /**
  * Encapsulated singleton holding the current translation instance.
