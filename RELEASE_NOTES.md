@@ -1,5 +1,11 @@
 # Release Notes
 
+## v1.3.1 (2026-11-28)
+
+### ✨ New Feature
+
+- **Clickable links everywhere**: Urls in manifest previews, installed app details, search results, console output, release notes and AI replies now open in the browser when clicked, and right clicking a link copies it.
+
 ## v1.3.0 (2026-11-20)
 
 ### ✨ New Feature
