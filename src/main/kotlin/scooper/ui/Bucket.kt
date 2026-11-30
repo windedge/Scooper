@@ -38,7 +38,10 @@ import scooper.viewmodels.AppsViewModel
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun BucketsScreen(appsViewModel: AppsViewModel = koinInject()) {
+fun BucketsScreen(
+    titleBarDark: Boolean,
+    appsViewModel: AppsViewModel = koinInject(),
+) {
     var bucketToDelete by remember { mutableStateOf("") }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showAddDialog by remember { mutableStateOf(false) }
@@ -151,7 +154,8 @@ fun BucketsScreen(appsViewModel: AppsViewModel = koinInject()) {
                 showDeleteDialog = false
                 appsViewModel.scheduleRemoveBucket(bucketToDelete)
             },
-            onCancel = { showDeleteDialog = false }
+            onCancel = { showDeleteDialog = false },
+            titleBarDark = titleBarDark,
         )
     }
 
@@ -178,6 +182,7 @@ fun BucketsScreen(appsViewModel: AppsViewModel = koinInject()) {
                 bucketUrlError = null
                 showAddDialog = false
             },
+            titleBarDark = titleBarDark,
             confirmText = tr("Add"),
             state = DialogState(size = DpSize(520.dp, 400.dp))
         ) {

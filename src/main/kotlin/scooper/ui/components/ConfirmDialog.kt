@@ -10,6 +10,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.*
 import androidx.compose.material.MaterialTheme.colors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogState
 import androidx.compose.ui.window.DialogWindow
 import scooper.ui.theme.*
+import scooper.ui.titleBarTheme
 import scooper.util.cursorHand
 import scooper.util.tr
 
@@ -30,6 +32,7 @@ fun ConfirmDialog(
     title: String? = null,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
+    titleBarDark: Boolean,
     confirmText: String? = null,
     cancelText: String? = null,
     state: DialogState = DialogState(size = DpSize(320.dp, 180.dp)),
@@ -37,6 +40,9 @@ fun ConfirmDialog(
 ) {
     val colors = MaterialTheme.colors
     DialogWindow(onCloseRequest = onCancel, state = state, title = title ?: "Scooper", resizable = false) {
+        LaunchedEffect(window, titleBarDark) {
+            titleBarTheme.apply(window, titleBarDark)
+        }
         Surface(color = colors.surface) {
             Column(Modifier.fillMaxSize()) {
                 // Content

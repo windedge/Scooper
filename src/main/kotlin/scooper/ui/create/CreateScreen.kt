@@ -85,6 +85,7 @@ import scooper.ui.theme.*
 @Composable
 fun CreateScreen(
     viewModel: CreateViewModel,
+    titleBarDark: Boolean,
     tabController: CreateTabController = koinInject(),
 ) {
     val state by viewModel.container.stateFlow.collectAsState()
@@ -211,6 +212,7 @@ fun CreateScreen(
             confirmText = tr("Overwrite"),
             onConfirm = viewModel::onConfirmOverwrite,
             onCancel = viewModel::onDismissOverwrite,
+            titleBarDark = titleBarDark,
         )
     }
 }

@@ -15,6 +15,7 @@ import scooper.ui.components.rememberPainterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
 import kotlinx.coroutines.runBlocking
+import org.jetbrains.skiko.SystemTheme
 import org.koin.compose.koinInject
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
@@ -215,6 +216,11 @@ fun main() {
             val settings by settingsViewModel.container.stateFlow.collectAsState()
             val uiConfig = settings.uiConfig
             val theme = uiConfig.theme.toSystemTheme()
+            // Explicit themes override the system theme in toSystemTheme; UNKNOWN counts as light.
+            val titleBarDark = theme == SystemTheme.DARK
+            LaunchedEffect(window, titleBarDark) {
+                titleBarTheme.apply(window, titleBarDark)
+            }
             val currentLocale = name.kropp.kotlinx.gettext.Locale.forLanguageTag(uiConfig.locale)
 
             // Auto-refresh: delegate to ViewModel
@@ -326,10 +332,13 @@ fun main() {
                                                                     navigator.popupAllAndPush(AppRoute.Create)
                                                                 },
                                                             )
-                                                            AppRoute.Buckets -> BucketsScreen()
+                                                            AppRoute.Buckets -> BucketsScreen(titleBarDark = titleBarDark)
                                                             AppRoute.Cleanup -> CleanupScreen()
-                                                            AppRoute.ScoopSearch -> ScoopSearchScreen()
-                                                            AppRoute.Create -> CreateScreen(viewModel = createTabController.activeViewModel())
+                                                            AppRoute.ScoopSearch -> ScoopSearchScreen(titleBarDark = titleBarDark)
+                                                            AppRoute.Create -> CreateScreen(
+                                                                viewModel = createTabController.activeViewModel(),
+                                                                titleBarDark = titleBarDark,
+                                                            )
                                                             AppRoute.Output -> OutputScreen(onBack = { navigator.pop() })
                                                             is AppRoute.Settings -> SettingScreen()
                                                         }

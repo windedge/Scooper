@@ -72,6 +72,7 @@ private enum class SearchDetailTab : Translatable {
 @Composable
 fun ScoopSearchDetailPanel(
     app: ScoopSearchApp,
+    titleBarDark: Boolean,
     onClose: () -> Unit,
     onInstall: (ScoopSearchApp, String) -> Unit,
     isInstalling: Boolean = false,
@@ -208,6 +209,7 @@ fun ScoopSearchDetailPanel(
     if (showInstallDialog && !isBucketInstalled) {
         InstallConfirmDialog(
             app = app,
+            titleBarDark = titleBarDark,
             scoopClient = scoopClient,
             onConfirm = { bucketName ->
                 showInstallDialog = false
@@ -320,6 +322,7 @@ private fun SearchInstallAction(
 @Composable
 private fun InstallConfirmDialog(
     app: ScoopSearchApp,
+    titleBarDark: Boolean,
     scoopClient: ScoopClient,
     onConfirm: (String) -> Unit,
     onCancel: () -> Unit,
@@ -336,6 +339,7 @@ private fun InstallConfirmDialog(
         title = tr("Install {{name}}", "name" to app.Name),
         confirmText = tr("Install"),
         cancelText = tr("Cancel"),
+        titleBarDark = titleBarDark,
         onConfirm = {
             val trimmed = bucketName.trim()
             if (trimmed.isBlank()) {

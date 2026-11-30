@@ -54,6 +54,7 @@ import scooper.util.trn
 @OptIn(FlowPreview::class)
 @Composable
 fun ScoopSearchScreen(
+    titleBarDark: Boolean,
     viewModel: ScoopSearchViewModel = koinInject(),
 ) {
     val state by viewModel.container.stateFlow.collectAsState()
@@ -174,6 +175,7 @@ fun ScoopSearchScreen(
                                     if (currentApp != null) {
                                         ScoopSearchDetailPanel(
                                             app = currentApp,
+                                            titleBarDark = titleBarDark,
                                             onClose = { selectedApp = null },
                                             onInstall = { app, bucketName -> viewModel.installSearchApp(app, bucketName) },
                                             isInstalling = state.installingApps.contains(currentApp.Name),
