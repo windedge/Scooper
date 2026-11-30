@@ -87,6 +87,7 @@ class CreateViewModelInstallEventTest {
     fun `onInstallSaved notifies the service so AppInstalled is published`(): Unit = runBlocking {
         withScoopShim {
         val (vm, service, repository) = createVmWithService(tempDir)
+        try {
         writeInstalledManifest(tempDir)
         awaitPreset(vm)
         var received: ScoopEvent? = null
@@ -106,12 +107,15 @@ class CreateViewModelInstallEventTest {
             withTimeout(10_000) { vm.onInstallSaved().join() }
         }
         withTimeout(10_000) { job.join() }
+        awaitInstalledAndIdle(vm, repository)
         drainContainer(vm)
-        vm.close()
 
         assertEquals(ScoopEvent.AppInstalled("testapp"), received)
         val stored = repository.getApps(query = "testapp").value.first { it.name == "testapp" }
         assertEquals(AppStatus.INSTALLED, stored.status)
+        } finally {
+            vm.close()
+        }
         }
     }
 
@@ -123,17 +127,21 @@ class CreateViewModelInstallEventTest {
     fun `onInstallSaved without a service still upserts the index record`(): Unit = runBlocking {
         withScoopShim {
         val (vm, repository) = createVmWithoutService(tempDir)
+        try {
         writeInstalledManifest(tempDir)
         awaitPreset(vm)
 
         withContext(Dispatchers.Default) {
             withTimeout(10_000) { vm.onInstallSaved().join() }
         }
+        awaitInstalledAndIdle(vm, repository)
         drainContainer(vm)
-        vm.close()
 
         val stored = repository.getApps(query = "testapp").value.first { it.name == "testapp" }
         assertEquals(AppStatus.INSTALLED, stored.status)
+        } finally {
+            vm.close()
+        }
         }
     }
 
@@ -279,6 +287,20 @@ class CreateViewModelInstallEventTest {
         withContext(Dispatchers.Default) {
             withTimeout(5_000) {
                 while (vm.container.stateFlow.value.saveResult == null) delay(10)
+            }
+        }
+    }
+
+    /** Waits for the final assertion target, not the child job's transient flag. */
+    private suspend fun awaitInstalledAndIdle(
+        vm: CreateViewModel,
+        repository: AppsRepository,
+    ) {
+        withContext(Dispatchers.Default) {
+            withTimeout(10_000) {
+                while (repository.getApps(query = "testapp").value.none {
+                        it.name == "testapp" && it.status == AppStatus.INSTALLED
+                    } || vm.container.stateFlow.value.installing) delay(10)
             }
         }
     }

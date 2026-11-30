@@ -103,12 +103,14 @@ fun ansiColorToComposeColor(ansiCode: String): Color {
     }
 }
 
+internal var browseOpener: (URI) -> Unit = { Desktop.getDesktop().browse(it) }
+
 fun safeBrowse(url: String?): Boolean {
     if (url.isNullOrBlank()) return false
     try {
         val uri = URI.create(url)
         if (uri.scheme !in listOf("http", "https")) return false
-        Desktop.getDesktop().browse(uri)
+        browseOpener(uri)
         return true
     } catch (e: IllegalArgumentException) {
         miscLogger.warn("Invalid URL: $url", e)
