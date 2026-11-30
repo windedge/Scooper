@@ -206,7 +206,7 @@ class CreateViewModelRetryContinueTest {
 
     @Test
     fun `continue instruction is localized under zh_CN`() = runBlocking {
-        val english = scooper.util.Strings.current
+        scooper.util.Strings.update(java.util.Locale.ENGLISH)
         try {
             scooper.util.Strings.update(java.util.Locale.SIMPLIFIED_CHINESE)
             assertEquals(
@@ -216,7 +216,7 @@ class CreateViewModelRetryContinueTest {
             )
         } finally {
             scooper.util.Strings.update(java.util.Locale.ENGLISH)
-            assertEquals(english.locale.toLanguageTag(), scooper.util.Strings.current.locale.toLanguageTag())
+            assertEquals("en", scooper.util.Strings.current.locale.toLanguageTag())
         }
     }
 

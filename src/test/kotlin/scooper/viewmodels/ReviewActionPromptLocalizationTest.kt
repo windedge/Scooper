@@ -29,6 +29,7 @@ class ReviewActionPromptLocalizationTest {
 
     @Test
     fun `prompt is localized under the zh_CN locale`() {
+        Strings.update(Locale.ENGLISH)
         val english = Strings.current
         val chinese = scooper.util.loadLocale(Locale.SIMPLIFIED_CHINESE)
         try {

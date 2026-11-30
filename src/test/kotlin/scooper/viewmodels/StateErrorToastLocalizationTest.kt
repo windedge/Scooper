@@ -115,7 +115,7 @@ class StateErrorToastLocalizationTest {
 
     @Test
     fun `new toast msgids are translated in the zh_CN catalog`() {
-        val english = Strings.current
+        Strings.update(Locale.ENGLISH)
         try {
             Strings.update(Locale.SIMPLIFIED_CHINESE)
             val msgids = listOf(
@@ -133,7 +133,7 @@ class StateErrorToastLocalizationTest {
             }
         } finally {
             Strings.update(Locale.ENGLISH)
-            assertEquals(english.locale.toLanguageTag(), Strings.current.locale.toLanguageTag())
+            assertEquals("en", Strings.current.locale.toLanguageTag())
         }
     }
 

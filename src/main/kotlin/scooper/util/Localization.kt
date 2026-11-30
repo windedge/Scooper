@@ -97,9 +97,13 @@ fun loadLocale(locale: Locale): Gettext {
  * - [current] is backed by Compose [mutableStateOf] so Compose automatically
  *   tracks reads and recomposes when the locale changes.
  * - Only [update] can modify the instance (private set).
+ * - The initial instance must be untagged; otherwise update's tag guard skips
+ *   the first catalog load at startup.
  */
+internal fun initialGettext(): Gettext = Gettext.Fallback
+
 object Strings {
-    private val _current = mutableStateOf(Gettext.load(getDefaultLocale()))
+    private val _current = mutableStateOf(initialGettext())
 
     val current: Gettext get() = _current.value
 

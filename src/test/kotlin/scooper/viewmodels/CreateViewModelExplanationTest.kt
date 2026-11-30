@@ -313,7 +313,7 @@ class CreateViewModelExplanationTest {
 
     @Test
     fun `normal finish repair prefix is translated under zh_CN`() {
-        val english = Strings.current
+        Strings.update(Locale.ENGLISH)
         try {
             Strings.update(Locale.SIMPLIFIED_CHINESE)
             val localizedPrefix = tr("Fix applied:")
@@ -336,7 +336,7 @@ class CreateViewModelExplanationTest {
             )
         } finally {
             Strings.update(Locale.ENGLISH)
-            assertEquals(english.locale.toLanguageTag(), Strings.current.locale.toLanguageTag())
+            assertEquals("en", Strings.current.locale.toLanguageTag())
         }
     }
 
