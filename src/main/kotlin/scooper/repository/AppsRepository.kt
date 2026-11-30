@@ -305,32 +305,63 @@ class AppsRepository(
             }
         }
 
-        // Cross-bucket duplicates: legacy rows can carry the wrong bucket; re-attribute
-        // installed rows to the origin bucket so Updates compares within one bucket.
-        val installedNamesLower = installedNames.map { it.lowercase() }.toSet()
-        val duplicates = scoopClient.duplicateManifestNames(installedNamesLower)
-        if (duplicates.isEmpty()) return
-        for (name in duplicates) {
-            val info = installed.entries.firstOrNull { it.value.name.lowercase() == name }?.value ?: continue
-            val record = scoopClient.readInstallRecord(info.appDir.resolve("current").toPath())
-            if (record.origin != InstallOrigin.Bucket || record.bucket.isNullOrBlank()) continue
-            val origin = record.bucket
-            val rows = AppEntity.find { Apps.name eq info.name }.toList()
-            val installedRow = rows.firstOrNull { it.status == AppStatus.INSTALLED } ?: continue
-            if (installedRow.bucket?.name == origin) continue
-            val originRow = rows.firstOrNull { it.bucket?.name == origin }
-            if (originRow != null) {
-                val swapFrom = installedRow
-                originRow.status = AppStatus.INSTALLED
-                originRow.version = info.version
-                originRow.global = info.isGlobal
-                swapFrom.status = AppStatus.UNINSTALL
-                swapFrom.version = originRow.latestVersion
-                swapFrom.global = false
-            } else {
-                installedRow.bucket = BucketEntity.find { Buckets.name eq origin }.firstOrNull()
+        // Reconcile every installed app in one pass: the install record's origin
+        // bucket decides which row owns the installation, never DB row order.
+        for (info in installed.values) {
+            val rows = AppEntity.find { Apps.name eq info.name }.toList().sortedBy { it.id.value }
+            if (rows.isEmpty()) continue
+            val loneInstalledRow = rows.singleOrNull { it.status == AppStatus.INSTALLED }
+            if (rows.all { it.status == AppStatus.INSTALLED } && loneInstalledRow?.bucket != null) continue
+
+            val origin = recordOriginBucket(info) ?: continue
+            val canonicalOrigin = resolveBucketName(origin) ?: continue
+
+            // Prefer the exact-case row; a case-variant bucket name is a legacy row.
+            val originRow = rows.firstOrNull { it.bucket?.name == canonicalOrigin }
+                ?: rows.firstOrNull { sameBucketName(it.bucket?.name, canonicalOrigin) }
+            val target = originRow ?: loneInstalledRow ?: rows.first()
+            if (originRow == null) {
+                target.bucket = BucketEntity.find { Buckets.name eq canonicalOrigin }.firstOrNull() ?: continue
+            }
+            if (target.status != AppStatus.INSTALLED ||
+                target.version != info.version ||
+                target.global != info.isGlobal
+            ) {
+                target.status = AppStatus.INSTALLED
+                target.version = info.version
+                target.global = info.isGlobal
+            }
+            for (row in rows) {
+                if (row.id == target.id || row.status != AppStatus.INSTALLED) continue
+                row.status = AppStatus.UNINSTALL
+                row.version = row.latestVersion
+                row.global = false
             }
         }
+    }
+
+    private fun sameBucketName(left: String?, right: String?): Boolean =
+        left != null && right != null && left.equals(right, ignoreCase = true)
+
+    /** Match a recorded bucket name against the actual bucket directories, preferring exact case. */
+    private fun resolveBucketName(name: String): String? {
+        val names = scoopClient.bucketNames
+        if (name in names) return name
+        val candidates = names.filter { sameBucketName(it, name) }
+        if (candidates.isEmpty()) return null
+        if (candidates.size == 1) return candidates.single()
+        val selected = candidates.sorted().first()
+        logger.warn("Ambiguous bucket name '$name' matches ${candidates.joinToString()}; using '$selected'")
+        return selected
+    }
+
+    /** Origin bucket recorded by Scoop, or null when the record is absent or unreadable. */
+    private fun recordOriginBucket(info: InstalledAppInfo): String? = try {
+        val record = scoopClient.readInstallRecord(info.appDir.resolve("current").toPath())
+        record.bucket?.takeIf { record.origin == InstallOrigin.Bucket && it.isNotBlank() }
+    } catch (e: Exception) {
+        logger.warn("Failed to read install record for ${info.name}: ${e.message}")
+        null
     }
 
     /**
