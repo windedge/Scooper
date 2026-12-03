@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -34,6 +35,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +43,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -65,6 +68,30 @@ internal fun filterByTokens(items: List<String>, query: String): List<String> {
     val tokens = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
     if (tokens.isEmpty()) return items
     return items.filter { item -> tokens.all { item.contains(it, ignoreCase = true) } }
+}
+
+/**
+ * Width of the trigger input box: the fixed width, clamped down by a parent
+ * narrower than it; never negative.
+ */
+internal fun inputBoxWidth(row: Constraints, density: Density): Int {
+    if (row.maxWidth == Constraints.Infinity) {
+        return with(density) { MODEL_TRIGGER_INPUT_WIDTH_DP.dp.roundToPx() }
+    }
+    return with(density) { MODEL_TRIGGER_INPUT_WIDTH_DP.dp.roundToPx() }
+        .coerceAtMost(row.maxWidth)
+        .coerceAtLeast(0)
+}
+
+/**
+ * Width left for the trailing slot after the input box plus the 8dp row
+ * spacing, mirroring the real Row measurement; never negative.
+ */
+internal fun trailingContentMaxWidth(row: Constraints, density: Density): Int {
+    if (row.maxWidth == Constraints.Infinity) return Constraints.Infinity
+    val slot = row.maxWidth - inputBoxWidth(row, density) -
+        with(density) { 8.dp.roundToPx() }
+    return maxOf(0, slot)
 }
 
 /**
@@ -94,6 +121,19 @@ internal const val MODEL_DROPDOWN_MAX_WIDTH_DP = 480
 /** Fixed width for the Settings trigger, independent of the selected model name. */
 // 40 = input padding plus visual breathing room beyond the 320 floor.
 internal const val MODEL_TRIGGER_FIXED_WIDTH_DP = MODEL_DROPDOWN_MIN_WIDTH_DP + 40
+
+/** Hard width of the Settings trigger input box; the row never stretches it. */
+internal const val MODEL_TRIGGER_INPUT_WIDTH_DP = MODEL_TRIGGER_FIXED_WIDTH_DP
+
+/** Decoration row start padding: mirrors the Create page pill text inset. */
+internal const val MODEL_DECORATION_ROW_START_PADDING_DP = 10
+
+/**
+ * Decoration row end padding: the arrow lives inside the row, so this is
+ * simply its right inset, mirroring the start padding and the Create page
+ * pill / Provider dropdown inset.
+ */
+internal const val MODEL_DECORATION_ROW_END_PADDING_DP = 10
 
 /**
  * Panel width for the popup: use minWidth when positive, fall back to
@@ -1037,67 +1077,84 @@ fun SearchableModelDropdown(
         else -> colors.inputBorder
     }
 
-    // A fixed trigger width keeps the trailing Test button aligned across rows.
-    Column(modifier = modifier.width(MODEL_TRIGGER_FIXED_WIDTH_DP.dp)) {
+    Column(modifier = modifier) {
+        // Wrap-content row: the fixed-width input leaves a visible slot for
+        // the trailing Test button instead of consuming the whole row.
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
                 modifier = Modifier
-                    .width(MODEL_TRIGGER_FIXED_WIDTH_DP.dp)
+                    .width(MODEL_TRIGGER_INPUT_WIDTH_DP.dp)
                     .height(36.dp)
                     .border(1.dp, borderColor, RoundedCornerShape(8.dp))
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.inputBackground)
-                    .padding(start = 12.dp, end = 4.dp),
-                contentAlignment = Alignment.CenterStart,
+                    .background(colors.inputBackground),
             ) {
-                // The trailing padding reserves the room taken by the arrow.
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .padding(end = 28.dp),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    if (value.isEmpty()) {
-                        Text(
-                            placeholder,
-                            style = MaterialTheme.typography.body2.copy(color = colors.textPlaceholder),
-                        )
-                    }
-                    BasicTextField(
-                        value = value,
-                        onValueChange = onValueChange,
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.body2.copy(color = colors.textTitle),
-                        interactionSource = interactionSource,
-                        cursorBrush = SolidColor(colors.primary),
-                    )
-                }
-
-                val rotation by animateFloatAsState(if (expanded) 180f else 0f)
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .size(24.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .cursorHand()
-                        .clickable {
-                            expanded = !expanded
-                            if (expanded && models.isEmpty() && !loading) {
-                                onFetchModels()
+                // Read-only display: the model id is entered through the
+                // popup search field, so a tap lands on the row toggle.
+                BasicTextField(
+                    value = value,
+                    onValueChange = {},
+                    readOnly = true,
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.body2.copy(color = colors.textTitle),
+                    modifier = Modifier.fillMaxSize(),
+                    cursorBrush = SolidColor(colors.primary),
+                    // The selectable must live inside the decorationBox (same
+                    // pattern as the Provider dropdown): the read-only inner
+                    // text field consumes taps in the main pass, so an outer
+                    // selectable loses the awaitFirstDown race over the text
+                    // area and blank clicks stop toggling the menu.
+                    decorationBox = { innerTextField ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .cursorHand()
+                                .selectable(
+                                    selected = expanded,
+                                    role = Role.DropdownList,
+                                    interactionSource = interactionSource,
+                                    indication = null,
+                                ) {
+                                    expanded = !expanded
+                                    if (expanded && models.isEmpty() && !loading) {
+                                        onFetchModels()
+                                    }
+                                }
+                                // Both paddings mirror the Create page pill and
+                                // Provider dropdown text insets.
+                                .padding(
+                                    start = MODEL_DECORATION_ROW_START_PADDING_DP.dp,
+                                    end = MODEL_DECORATION_ROW_END_PADDING_DP.dp,
+                                ),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(Modifier.weight(1f)) {
+                                if (value.isEmpty()) {
+                                    Text(
+                                        placeholder,
+                                        style = MaterialTheme.typography.body2.copy(color = colors.textPlaceholder),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                innerTextField()
                             }
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        Lucide.ChevronDown,
-                        contentDescription = tr("Dropdown"),
-                        modifier = Modifier.size(15.dp).rotate(rotation),
-                        tint = colors.textMuted,
-                    )
-                }
+
+                            val rotation by animateFloatAsState(if (expanded) 180f else 0f)
+                            Icon(
+                                Lucide.ChevronDown,
+                                contentDescription = tr("Dropdown"),
+                                modifier = Modifier
+                                    .size(15.dp)
+                                    .rotate(rotation),
+                                tint = colors.textMuted,
+                            )
+                        }
+                    },
+                )
 
                 SearchableDropdownMenuPopup(
                     expanded = expanded,
