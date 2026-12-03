@@ -4,7 +4,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
 import java.net.URI
-import java.net.http.HttpClient
 import java.net.http.HttpHeaders
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
@@ -16,12 +15,11 @@ import java.time.Instant
  * - fetch release notes
  * - fetch raw file content (e.g. manifest)
  */
-class GitHubService {
+class GitHubService(
+    private val clientProvider: ProxyResolvingClientProvider = HostHttpClientFactory.legacyProvider(),
+) {
     private val logger = LoggerFactory.getLogger(javaClass)
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
-    private val client = HttpClient.newBuilder()
-        .followRedirects(HttpClient.Redirect.NORMAL)
-        .build()
 
     companion object {
         private val GITHUB_URL_REGEX =
@@ -69,7 +67,7 @@ class GitHubService {
                 .header("Accept", "application/vnd.github+json")
                 .GET()
                 .build()
-            val response = client.send(request, HttpResponse.BodyHandlers.ofString())
+            val response = clientProvider.current().send(request, HttpResponse.BodyHandlers.ofString())
             if (response.statusCode() == 200) {
                 json.decodeFromString<GitHubRelease>(response.body())
             } else {
@@ -91,7 +89,7 @@ class GitHubService {
                 .header("Accept", "application/vnd.github+json")
                 .GET()
                 .build()
-            val response = client.send(request, HttpResponse.BodyHandlers.ofString())
+            val response = clientProvider.current().send(request, HttpResponse.BodyHandlers.ofString())
             if (response.statusCode() == 200) {
                 json.decodeFromString<List<GitHubRelease>>(response.body())
             } else {
@@ -168,7 +166,7 @@ class GitHubService {
                 .header("Accept", "text/plain")
                 .GET()
                 .build()
-            val response = client.send(request, HttpResponse.BodyHandlers.ofString())
+            val response = clientProvider.current().send(request, HttpResponse.BodyHandlers.ofString())
             if (response.statusCode() == 200) {
                 response.body()
             } else {

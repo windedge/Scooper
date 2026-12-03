@@ -6,7 +6,6 @@ import scooper.util.getString
 import scooper.util.OperationCancelledException
 import java.io.File
 import java.net.URI
-import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.security.MessageDigest
@@ -16,11 +15,10 @@ import java.util.concurrent.atomic.AtomicLong
  * Downloads files using JVM HttpClient with progress callbacks and hash verification.
  * Used as a replacement for scoop's built-in downloader when aria2 is not enabled.
  */
-open class ManifestDownloader {
+open class ManifestDownloader(
+    private val clientProvider: ProxyResolvingClientProvider = HostHttpClientFactory.legacyProvider(),
+) {
     private val logger = LoggerFactory.getLogger(javaClass)
-    private val client = HttpClient.newBuilder()
-        .followRedirects(HttpClient.Redirect.NORMAL)
-        .build()
 
     /**
      * Parses download URL(s) and hash(es) from the manifest JSON for the current architecture.
@@ -79,6 +77,7 @@ open class ManifestDownloader {
     ): File? {
         var tempFile: File? = null
         if (shouldCancel()) throw OperationCancelledException("Download cancelled: $url")
+        val client = clientProvider.current()
         return try {
             destFile.parentFile?.mkdirs()
             tempFile = File(destFile.parent, destFile.name + ".download")

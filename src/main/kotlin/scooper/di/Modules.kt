@@ -6,16 +6,19 @@ import scooper.repository.AppsRepository
 import scooper.repository.CleanupRepository
 import scooper.repository.ConfigRepository
 import scooper.service.AiConnectionTester
+import scooper.service.AiModelsFetcher
 import scooper.service.AiSettingsStore
 import scooper.service.GitHistoryService
 import scooper.service.GitHubService
 import scooper.service.InMemoryAiCheckpointService
+import scooper.service.ManifestDownloader
 import scooper.service.ScoopAiBridge
 import scooper.service.ScoopCli
 import scooper.service.ScoopLogStream
 import scooper.service.ScoopSearchService
 import scooper.service.ScoopService
 import scooper.service.ScoopClient
+import scooper.service.ProxyResolvingClientProvider
 import scooper.taskqueue.TaskQueue
 import scooper.viewmodels.AppsViewModel
 import scooper.viewmodels.CleanupViewModel
@@ -25,21 +28,24 @@ import scooper.viewmodels.SettingsViewModel
 
 val system = module {
     single { ScoopLogStream() }
-    single { ScoopClient(get(), get()) } bind ScoopCli::class
+    single { ProxyResolvingClientProvider() }
+    single { ScoopClient(get(), get(), downloader = get()) } bind ScoopCli::class
     single { TaskQueue() }
     single { ConfigRepository() }
     single { GitHistoryService() }
-    single { GitHubService() }
-    single { ScoopSearchService() }
+    single { GitHubService(get()) }
+    single { ScoopSearchService(get()) }
+    single { ManifestDownloader(get()) }
     single { AppsRepository(get(), get()) }
     single { CleanupRepository(get()) }
     single { ScoopService(get(), get()) }
     single { AiConnectionTester() }
+    single { AiModelsFetcher() }
     single { AiSettingsStore(get()) }
     // Kept as a singleton for Settings.AI; Create tabs build their own
     // bridges (and checkpoint services) per tab via CreateTabController.
     // Checkpoint service is built inline: no shared singleton definition exists.
-    single { ScoopAiBridge(get(), InMemoryAiCheckpointService(), get()) }
+    single { ScoopAiBridge(get(), InMemoryAiCheckpointService(), get(), get()) }
 }
 
 val viewModels = module {
@@ -54,7 +60,7 @@ val viewModels = module {
             gitHistoryService = get(),
             scoopService = get(),
             checkpointFactory = { InMemoryAiCheckpointService() },
-            bridgeFactory = { cp -> ScoopAiBridge(get(), cp, get()) },
+            bridgeFactory = { cp -> ScoopAiBridge(get(), cp, get(), get()) },
             aiSettingsStore = get(),
         )
     }

@@ -9,7 +9,6 @@ import org.slf4j.LoggerFactory
 import scooper.util.Translatable
 import scooper.util.tr
 import java.net.URI
-import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 
@@ -57,17 +56,15 @@ enum class ScoopSearchSort(val orderBy: String) : Translatable {
     }
 }
 
-class ScoopSearchService : AutoCloseable {
+class ScoopSearchService(
+    private val clientProvider: ProxyResolvingClientProvider = HostHttpClientFactory.legacyProvider(),
+) : AutoCloseable {
     private val logger = LoggerFactory.getLogger(javaClass)
     private val json = Json {
         ignoreUnknownKeys = true
         coerceInputValues = true
         encodeDefaults = true
     }
-
-    private val client = HttpClient.newBuilder()
-        .followRedirects(HttpClient.Redirect.NORMAL)
-        .build()
 
     suspend fun search(
         query: String,
@@ -94,7 +91,8 @@ class ScoopSearchService : AutoCloseable {
             .POST(HttpRequest.BodyPublishers.ofString(body))
             .build()
 
-        val response = client.send(request, HttpResponse.BodyHandlers.ofString(java.nio.charset.StandardCharsets.UTF_8))
+        val response = clientProvider.current()
+            .send(request, HttpResponse.BodyHandlers.ofString(java.nio.charset.StandardCharsets.UTF_8))
 
         if (response.statusCode() == 200) {
             parseResult(response.body())

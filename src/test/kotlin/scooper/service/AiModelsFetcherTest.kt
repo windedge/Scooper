@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.net.InetSocketAddress
+import java.net.http.HttpClient
 
 class AiModelsFetcherTest {
 
@@ -63,6 +64,23 @@ class AiModelsFetcherTest {
         assertTrue(result.ok)
         assertEquals(listOf("deepseek-chat", "gpt-4o", "opencode/deepseek-v4-flash"), result.models)
         assertFalse(result.models.isEmpty())
+    }
+
+    @Test
+    fun `httpClientFactory is invoked for every fetch call`() = runBlocking {
+        var invocations = 0
+        val fetcher = AiModelsFetcher(
+            httpClientFactory = {
+                invocations++
+                HttpClient.newBuilder().build()
+            },
+        )
+
+        assertTrue(fetcher.fetchModels("openai-compatible", "sk-test", server.baseUrl).ok)
+        assertTrue(fetcher.fetchModels("openai-compatible", "sk-test", server.baseUrl).ok)
+
+        assertEquals(2, invocations)
+        assertEquals(2, server.requests.size)
     }
 
     @Test

@@ -1,10 +1,13 @@
 package scooper.service
 
+import com.scoopai.tools.http.ProxyConfig
 import com.scoopai.tools.llm.ProviderEndpoints
 import scooper.data.UIConfig
 import scooper.repository.ConfigRepository
 import scooper.util.LocalizedText
+import scooper.util.ScoopConfigManager
 import scooper.util.logger
+import java.io.File
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -100,6 +103,19 @@ class AiSettingsStore(private val configRepository: ConfigRepository) {
             ),
             autoDownload = config.aiAutoDownload,
         )
+    }
+
+    /**
+     * Resolve the current scoop proxy for AI HTTP traffic. Invalid values
+     * fall back to System and log a warning instead of failing the run.
+     */
+    fun readProxy(file: File = ScoopConfigManager.configFile): ProxyConfig =
+        readProxyMapping(file).proxy
+
+    internal fun readProxyMapping(file: File = ScoopConfigManager.configFile): ProxyMapping {
+        val mapping = ScoopProxyMapper.map(file)
+        mapping.warning?.let { logger.warn(it) }
+        return mapping
     }
 
     private fun firstNonBlank(vararg values: String?): String {

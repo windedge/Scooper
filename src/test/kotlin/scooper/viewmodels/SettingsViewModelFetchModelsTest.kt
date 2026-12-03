@@ -33,7 +33,12 @@ class SettingsViewModelFetchModelsTest {
     private class FakeModelsFetcher(
         var result: FetchModelsResult = FetchModelsResult(ok = true, models = listOf("gpt-4o", "deepseek-chat")),
     ) : AiModelsFetcher() {
-        override suspend fun fetchModels(provider: String, apiKey: String, baseUrl: String?): FetchModelsResult {
+        override suspend fun fetchModels(
+            provider: String,
+            apiKey: String,
+            baseUrl: String?,
+            proxy: com.scoopai.tools.http.ProxyConfig?,
+        ): FetchModelsResult {
             return result
         }
     }

@@ -7,6 +7,7 @@ import com.scoopai.tools.DefaultScoopAiFactory
 import com.scoopai.tools.DefaultToolRegistryFactory
 import com.scoopai.tools.ScoopAiConfig
 import com.scoopai.tools.config.UsedAppNameScanner
+import com.scoopai.tools.http.ProxyConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -83,7 +84,11 @@ open class ScoopAiBridge(
     fun toScoopAiConfig(settings: AiSettingsSnapshot = readSettings()): ScoopAiConfig {
         // Read per run so a language switch applies to the next engine run
         // without restarting the bridge.
-        return buildScoopAiConfig(settings, configRepository.getConfig().locale)
+        return buildScoopAiConfig(
+            settings,
+            configRepository.getConfig().locale,
+            settingsStore.readProxy(),
+        )
     }
 
     /**
@@ -415,7 +420,10 @@ open class ScoopAiBridge(
     ) {
         scope.launch {
             try {
-                val result = connectionTester.test(provider, apiKey, baseUrl, model)
+                val result = connectionTester.test(
+                    provider, apiKey, baseUrl, model,
+                    proxy = settingsStore.readProxy(),
+                )
                 onResult(result)
             } catch (e: Exception) {
                 // Probe already swallows its own failures into a result; this is a safety net.
@@ -445,7 +453,10 @@ open class ScoopAiBridge(
     ) {
         scope.launch {
             try {
-                val result = modelsFetcher.fetchModels(provider, apiKey, baseUrl)
+                val result = modelsFetcher.fetchModels(
+                    provider, apiKey, baseUrl,
+                    proxy = settingsStore.readProxy(),
+                )
                 onResult(result)
             } catch (e: Exception) {
                 logger.error("AI fetch models failed unexpectedly: ${e.message}")
@@ -489,6 +500,7 @@ open class ScoopAiBridge(
         internal fun buildScoopAiConfig(
             settings: AiSettingsSnapshot,
             localeTag: String?,
+            proxy: ProxyConfig = ProxyConfig.System,
         ): ScoopAiConfig {
             return ScoopAiConfig(
                 provider = settings.provider,
@@ -506,6 +518,7 @@ open class ScoopAiBridge(
                 skipDownloadConfirm = settings.autoDownload,
                 nonInteractive = true,
                 replyLanguage = localeTagToReplyLanguage(localeTag),
+                proxy = proxy,
             )
         }
 

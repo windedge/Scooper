@@ -1,5 +1,6 @@
 package scooper.service
 
+import com.scoopai.tools.http.ProxyConfig
 import com.scoopai.tools.llm.ProviderEndpoints
 import com.scoopai.tools.llm.ProviderEndpoints.Endpoint
 import kotlinx.coroutines.Dispatchers
@@ -57,13 +58,10 @@ data class AiConnectionTestResult(
 class AiConnectionTester(
     private val connectTimeoutMs: Long = 5000,
     private val requestTimeoutMs: Long = 10000,
-    private val httpClient: HttpClient? = null,
+    private val httpClientFactory: () -> HttpClient = {
+        HostHttpClientFactory.create(ProxyConfig.System, Duration.ofMillis(connectTimeoutMs))
+    },
 ) {
-    private val client: HttpClient by lazy {
-        httpClient ?: HttpClient.newBuilder()
-            .connectTimeout(Duration.ofMillis(connectTimeoutMs))
-            .build()
-    }
 
     /**
      * Resolve the normalized base URL for [provider]. Returns null when the
@@ -86,8 +84,11 @@ class AiConnectionTester(
         apiKey: String,
         baseUrl: String?,
         model: String?,
+        proxy: ProxyConfig? = null,
     ): AiConnectionTestResult = withContext(Dispatchers.IO) {
         val start = System.nanoTime()
+        val client = proxy?.let { HostHttpClientFactory.create(it, Duration.ofMillis(connectTimeoutMs)) }
+            ?: httpClientFactory()
 
         val endpoint = ProviderEndpoints.forProvider(provider)
         if (endpoint == null) {
@@ -123,9 +124,9 @@ class AiConnectionTester(
 
         try {
             when (provider) {
-                "anthropic" -> testAnthropic(base, apiKey, model, start, endpoint)
-                "ollama" -> testOllama(base, model, start, endpoint)
-                else -> testOpenAi(base, apiKey, model, start, endpoint)
+                "anthropic" -> testAnthropic(client, base, apiKey, model, start, endpoint)
+                "ollama" -> testOllama(client, base, model, start, endpoint)
+                else -> testOpenAi(client, base, apiKey, model, start, endpoint)
             }
         } catch (e: CancellationException) {
             throw e
@@ -138,6 +139,7 @@ class AiConnectionTester(
      * OpenAI family probe: model listing first, chat completion as fallback.
      */
     private fun testOpenAi(
+        client: HttpClient,
         base: String,
         apiKey: String,
         model: String?,
@@ -145,14 +147,14 @@ class AiConnectionTester(
         endpoint: Endpoint,
     ): AiConnectionTestResult {
         val modelsUrl = joinUrl(base, endpoint.modelsPath)
-        val modelsRes = send("GET", modelsUrl, apiKey, null, endpoint)
+        val modelsRes = send(client, "GET", modelsUrl, apiKey, null, endpoint)
         // Branch order matters: 5xx wins over the 404/405 fallback below.
         return when (modelsRes.statusCode()) {
             200 -> modelsOk(modelsRes, model, start, modelsUrl)
             401, 403 -> fail(AiErrorCategory.AUTH, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
             429 -> fail(AiErrorCategory.RATE_LIMIT, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
             in 500..599 -> fail(AiErrorCategory.SERVER, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
-            404, 405, 501 -> chatFallback(base, apiKey, model, start, endpoint)
+            404, 405, 501 -> chatFallback(client, base, apiKey, model, start, endpoint)
             else -> fail(AiErrorCategory.BAD_PATH, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
         }
     }
@@ -162,6 +164,7 @@ class AiConnectionTester(
      * falling back to a minimal `POST {base}/v1/messages`.
      */
     private fun testAnthropic(
+        client: HttpClient,
         base: String,
         apiKey: String,
         model: String?,
@@ -169,13 +172,13 @@ class AiConnectionTester(
         endpoint: Endpoint,
     ): AiConnectionTestResult {
         val modelsUrl = joinUrl(base, endpoint.modelsPath)
-        val modelsRes = send("GET", modelsUrl, apiKey, null, endpoint)
+        val modelsRes = send(client, "GET", modelsUrl, apiKey, null, endpoint)
         return when (modelsRes.statusCode()) {
             200 -> modelsOk(modelsRes, model, start, modelsUrl)
             401, 403 -> fail(AiErrorCategory.AUTH, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
             429 -> fail(AiErrorCategory.RATE_LIMIT, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
             in 500..599 -> fail(AiErrorCategory.SERVER, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
-            404, 405, 501 -> anthropicMessagesFallback(base, apiKey, model, start, endpoint)
+            404, 405, 501 -> anthropicMessagesFallback(client, base, apiKey, model, start, endpoint)
             else -> fail(AiErrorCategory.BAD_PATH, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
         }
     }
@@ -185,19 +188,20 @@ class AiConnectionTester(
      * to a minimal `POST {base}/api/chat`.
      */
     private fun testOllama(
+        client: HttpClient,
         base: String,
         model: String?,
         start: Long,
         endpoint: Endpoint,
     ): AiConnectionTestResult {
         val modelsUrl = joinUrl(base, endpoint.modelsPath)
-        val modelsRes = send("GET", modelsUrl, "", null, endpoint)
+        val modelsRes = send(client, "GET", modelsUrl, "", null, endpoint)
         return when (modelsRes.statusCode()) {
             200 -> ollamaModelsOk(modelsRes, model, start, modelsUrl)
             401, 403 -> fail(AiErrorCategory.AUTH, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
             429 -> fail(AiErrorCategory.RATE_LIMIT, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
             in 500..599 -> fail(AiErrorCategory.SERVER, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
-            404, 405, 501 -> ollamaChatFallback(base, model, start, endpoint)
+            404, 405, 501 -> ollamaChatFallback(client, base, model, start, endpoint)
             else -> fail(AiErrorCategory.BAD_PATH, detail = LocalizedText(raw = readable(modelsRes)), endpoint = modelsUrl, start = start)
         }
     }
@@ -252,6 +256,7 @@ class AiConnectionTester(
     }
 
     private fun chatFallback(
+        client: HttpClient,
         base: String,
         apiKey: String,
         model: String?,
@@ -261,7 +266,7 @@ class AiConnectionTester(
         val chatUrl = joinUrl(base, endpoint.chatPath)
         return try {
             val body = chatBody(model)
-            val res = send("POST", chatUrl, apiKey, body, endpoint)
+            val res = send(client, "POST", chatUrl, apiKey, body, endpoint)
             when (res.statusCode()) {
                 200 -> AiConnectionTestResult(
                     ok = true,
@@ -298,6 +303,7 @@ class AiConnectionTester(
      * `max_tokens` field and a single ping message.
      */
     private fun anthropicMessagesFallback(
+        client: HttpClient,
         base: String,
         apiKey: String,
         model: String?,
@@ -307,7 +313,7 @@ class AiConnectionTester(
         val chatUrl = joinUrl(base, endpoint.chatPath)
         return try {
             val body = anthropicChatBody(model, endpoint)
-            val res = send("POST", chatUrl, apiKey, body, endpoint)
+            val res = send(client, "POST", chatUrl, apiKey, body, endpoint)
             when (res.statusCode()) {
                 200 -> AiConnectionTestResult(
                     ok = true,
@@ -341,6 +347,7 @@ class AiConnectionTester(
 
     /** Ollama fallback: `POST {base}/api/chat` without authentication. */
     private fun ollamaChatFallback(
+        client: HttpClient,
         base: String,
         model: String?,
         start: Long,
@@ -349,7 +356,7 @@ class AiConnectionTester(
         val chatUrl = joinUrl(base, endpoint.chatPath)
         return try {
             val body = ollamaChatBody(model, endpoint)
-            val res = send("POST", chatUrl, "", body, endpoint)
+            val res = send(client, "POST", chatUrl, "", body, endpoint)
             when (res.statusCode()) {
                 200 -> AiConnectionTestResult(
                     ok = true,
@@ -405,6 +412,7 @@ class AiConnectionTester(
     }
 
     private fun send(
+        client: HttpClient,
         method: String,
         url: String,
         apiKey: String,

@@ -422,7 +422,7 @@ class AiConnectionTesterTest {
         val recorder = RecordingHttpClient { request ->
             if (request.method() == "GET") 404 to """{"error":"not found"}""" else 200 to """{}"""
         }
-        val tester = AiConnectionTester(httpClient = recorder)
+        val tester = AiConnectionTester(httpClientFactory = { recorder })
 
         val result = tester.test("deepseek", "sk-test", "", null)
 
@@ -439,7 +439,7 @@ class AiConnectionTesterTest {
         val recorder = RecordingHttpClient { request ->
             if (request.method() == "GET") 404 to """{"error":"not found"}""" else 200 to """{}"""
         }
-        val tester = AiConnectionTester(httpClient = recorder)
+        val tester = AiConnectionTester(httpClientFactory = { recorder })
 
         val result = tester.test("openrouter", "sk-test", "https://example.com/api/v1", null)
 
@@ -451,6 +451,23 @@ class AiConnectionTesterTest {
             ),
             recorder.requests.map { it.uri().toString() },
         )
+    }
+
+    @Test
+    fun `httpClientFactory is invoked for every probe call`() = runBlocking {
+        var invocations = 0
+        val tester = AiConnectionTester(
+            httpClientFactory = {
+                invocations++
+                HttpClient.newBuilder().build()
+            },
+        )
+
+        assertTrue(tester.test("openai-compatible", "sk-test", server.baseUrl, null).ok)
+        assertTrue(tester.test("openai-compatible", "sk-test", server.baseUrl, null).ok)
+
+        assertEquals(2, invocations)
+        assertEquals(2, server.requests.size)
     }
 
     @Test

@@ -1,5 +1,6 @@
 package scooper.service
 
+import com.scoopai.tools.http.ProxyConfig
 import com.scoopai.tools.llm.ProviderEndpoints
 import com.scoopai.tools.llm.ProviderEndpoints.Endpoint
 import kotlinx.coroutines.Dispatchers
@@ -37,13 +38,10 @@ data class FetchModelsResult(
 open class AiModelsFetcher(
     private val connectTimeoutMs: Long = 5000,
     private val requestTimeoutMs: Long = 10000,
-    private val httpClient: HttpClient? = null,
+    private val httpClientFactory: () -> HttpClient = {
+        HostHttpClientFactory.create(ProxyConfig.System, Duration.ofMillis(connectTimeoutMs))
+    },
 ) {
-    private val client: HttpClient by lazy {
-        httpClient ?: HttpClient.newBuilder()
-            .connectTimeout(Duration.ofMillis(connectTimeoutMs))
-            .build()
-    }
 
     /**
      * Base URL used for the probe: the user supplied one when present,
@@ -61,7 +59,10 @@ open class AiModelsFetcher(
         provider: String,
         apiKey: String,
         baseUrl: String?,
+        proxy: ProxyConfig? = null,
     ): FetchModelsResult = withContext(Dispatchers.IO) {
+        val client = proxy?.let { HostHttpClientFactory.create(it, Duration.ofMillis(connectTimeoutMs)) }
+            ?: httpClientFactory()
         val endpoint = ProviderEndpoints.forProvider(provider)
         if (endpoint == null) {
             return@withContext FetchModelsResult(
@@ -87,9 +88,9 @@ open class AiModelsFetcher(
 
         try {
             val res = when (provider) {
-                "anthropic" -> fetchAnthropicModels(base, apiKey, endpoint)
-                "ollama" -> fetchOllamaModels(base, endpoint)
-                else -> fetchOpenAiModels(base, apiKey, endpoint)
+                "anthropic" -> fetchAnthropicModels(client, base, apiKey, endpoint)
+                "ollama" -> fetchOllamaModels(client, base, endpoint)
+                else -> fetchOpenAiModels(client, base, apiKey, endpoint)
             }
             interpret(res) { body ->
                 if (provider == "ollama") parseOllamaModelIds(body) else parseModelIds(body)
@@ -112,24 +113,41 @@ open class AiModelsFetcher(
      * the provider path of the protocol table, with the unversioned path as
      * fallback for gateways that only serve one of the two shapes.
      */
-    private fun fetchOpenAiModels(base: String, apiKey: String, endpoint: Endpoint): HttpResponse<String> {
-        val res = sendGet(modelsUrl(base, endpoint.modelsPath), apiKey, endpoint)
+    private fun fetchOpenAiModels(
+        client: HttpClient,
+        base: String,
+        apiKey: String,
+        endpoint: Endpoint,
+    ): HttpResponse<String> {
+        val res = sendGet(client, modelsUrl(base, endpoint.modelsPath), apiKey, endpoint)
         val fallback = fallbackModelsPath(endpoint.modelsPath)
         if (fallback != null && res.statusCode() in FALLBACK_STATUS_CODES) {
-            return sendGet(modelsUrl(base, fallback), apiKey, endpoint)
+            return sendGet(client, modelsUrl(base, fallback), apiKey, endpoint)
         }
         return res
     }
 
     /** Anthropic: `GET {base}/v1/models` with `x-api-key` and `anthropic-version`. */
-    private fun fetchAnthropicModels(base: String, apiKey: String, endpoint: Endpoint): HttpResponse<String> =
-        sendGet(modelsUrl(base, endpoint.modelsPath), apiKey, endpoint)
+    private fun fetchAnthropicModels(
+        client: HttpClient,
+        base: String,
+        apiKey: String,
+        endpoint: Endpoint,
+    ): HttpResponse<String> = sendGet(client, modelsUrl(base, endpoint.modelsPath), apiKey, endpoint)
 
     /** Ollama: `GET {base}/api/tags` without authentication. */
-    private fun fetchOllamaModels(base: String, endpoint: Endpoint): HttpResponse<String> =
-        sendGet(modelsUrl(base, endpoint.modelsPath), "", endpoint)
+    private fun fetchOllamaModels(
+        client: HttpClient,
+        base: String,
+        endpoint: Endpoint,
+    ): HttpResponse<String> = sendGet(client, modelsUrl(base, endpoint.modelsPath), "", endpoint)
 
-    private fun sendGet(url: String, apiKey: String, endpoint: Endpoint): HttpResponse<String> {
+    private fun sendGet(
+        client: HttpClient,
+        url: String,
+        apiKey: String,
+        endpoint: Endpoint,
+    ): HttpResponse<String> {
         val builder = HttpRequest.newBuilder(URI.create(url))
             .timeout(Duration.ofMillis(requestTimeoutMs))
             .GET()

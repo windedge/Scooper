@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import com.scoopai.tools.http.ProxyConfig
 import scooper.data.UIConfig
 import scooper.repository.ConfigRepository
 import scooper.service.AiSettingsSnapshot
@@ -50,6 +51,19 @@ class ScoopAiBridgeConfigMappingTest {
         assertFalse(defaults.autoDownload)
         val config = ScoopAiBridge.buildScoopAiConfig(defaults, null)
         assertFalse(config.skipDownloadConfirm)
+    }
+
+    @Test
+    fun `proxy flows into ScoopAiConfig`() {
+        val proxy = ProxyConfig.Custom("127.0.0.1", 1081, "user", "pass")
+        val config = ScoopAiBridge.buildScoopAiConfig(snapshot(autoDownload = false), null, proxy)
+        assertEquals(proxy, config.proxy)
+    }
+
+    @Test
+    fun `proxy defaults to System`() {
+        val config = ScoopAiBridge.buildScoopAiConfig(snapshot(autoDownload = false), null)
+        assertEquals(ProxyConfig.System, config.proxy)
     }
 
     @Test
