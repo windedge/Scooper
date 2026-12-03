@@ -326,7 +326,7 @@ open class ScoopAiBridge(
             } catch (e: CancellationException) {
                 onFinished(Result.failure(e))
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 logger.error("$errorLabel failed: ${e.message}", e)
                 onFinished(Result.failure(e))
             } finally {

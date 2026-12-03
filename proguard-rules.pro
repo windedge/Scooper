@@ -81,3 +81,10 @@
 # and ProGuard's optimization step can produce invalid class files.
 # See: https://youtrack.jetbrains.com/issue/KT-76432
 -dontoptimize
+
+# Koog builds tool descriptors with kotlin-reflect, which resolves supertypes recorded
+# in @Metadata. The implements rule keeps tool set implementations but not the interfaces
+# they implement, so keep the API interfaces explicitly.
+-keep class ai.koog.agents.core.tools.reflect.ToolSet { *; }
+-keep class * implements ai.koog.agents.core.tools.reflect.ToolSet { *; }
+-keep interface com.scoopai.core.tools.api.** { *; }
