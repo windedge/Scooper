@@ -1,5 +1,13 @@
 # Release Notes
 
+## v1.3.2 (2026-12-04)
+
+### 🐛 Bug Fixes
+
+- **AI proxy support**: AI requests now honor the proxy configured in Settings, for model calls, GitHub lookups, package downloads and web pages alike.
+- **Reliable AI in release builds**: Release builds no longer lose the AI GitHub tools, and AI failures now surface as clear error messages instead of a stuck progress state.
+- **Model picker fixes**: The model picker in AI settings opens the list on click again, keeps the Test button visible, and matches the create page styling.
+
 ## v1.3.1 (2026-11-28)
 
 ### ✨ New Feature
